@@ -8,6 +8,11 @@
 - [Work](https://anserk363-commits.github.io/#projects): projects and samples
 - [Packages](https://anserk363-commits.github.io/#pricing): Starter Website, Business Website, Video Editing
 - [FAQ](https://anserk363-commits.github.io/#faq): prices, timelines, revisions, Upwork, UK clients
+- [Articles](https://anserk363-commits.github.io/articles/): practical guides for small businesses
+  - [What Every Small Business Website Needs](https://anserk363-commits.github.io/articles/small-business-website-checklist.html)
+  - [How to Edit Short Videos People Watch](https://anserk363-commits.github.io/articles/short-video-editing-tips.html)
+  - [Local SEO for UK Small Businesses](https://anserk363-commits.github.io/articles/local-seo-guide-uk.html)
+  - [AEO and GEO Explained](https://anserk363-commits.github.io/articles/aeo-geo-ai-search-explained.html)
 - [Contact](https://anserk363-commits.github.io/#contact): email hk2212310@gmail.com
 
 ## Facts

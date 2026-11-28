@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://anserk363-commits.github.io/sitemap.xml
