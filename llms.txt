@@ -1,0 +1,18 @@
+# Hamad
+
+> Hamad is a freelance website designer, developer and video editor from Pakistan, working with small businesses, start-ups and creators in the UK and worldwide. Services: website design, website development, landing pages, website redesigns, video editing (Reels, YouTube Shorts, TikTok and long-form YouTube), SEO setup and audits, local SEO, and AEO and GEO for AI search. Clients can hire Hamad directly or through Upwork. Every project starts with a free, fixed quote.
+
+## Key pages
+- [Home](https://anserk363-commits.github.io/): portfolio overview
+- [Services](https://anserk363-commits.github.io/#services): websites, video editing and SEO
+- [Work](https://anserk363-commits.github.io/#projects): projects and samples
+- [Packages](https://anserk363-commits.github.io/#pricing): Starter Website, Business Website, Video Editing
+- [FAQ](https://anserk363-commits.github.io/#faq): prices, timelines, revisions, Upwork, UK clients
+- [Contact](https://anserk363-commits.github.io/#contact): email hk2212310@gmail.com
+
+## Facts
+- Name: Hamad
+- Role: Website Designer, Developer and Video Editor
+- Serves: United Kingdom and worldwide, remote
+- Languages: English, Urdu
+- No guaranteed Google rankings are promised
