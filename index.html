@@ -7,7 +7,7 @@
 <meta name="description" content="Nexora Studio 37 is the web design, development and video editing studio of Hamad, helping UK small businesses and creators with fast websites, Reels and YouTube edits, and SEO. Free quote.">
 <meta name="author" content="Hamad">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
-<meta name="theme-color" content="#05070D">
+<meta name="theme-color" content="#07080F">
 <meta name="color-scheme" content="dark">
 <!-- Live at https://anserk363-commits.github.io/ (GitHub Pages). When the Nexora Studio 37 domain is bought and connected, replace that URL everywhere (index, articles, sitemap.xml, robots.txt, llms.txt) -->
 <link rel="canonical" href="https://anserk363-commits.github.io/">
@@ -274,404 +274,424 @@
 <script>document.documentElement.classList.add('js')</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
-<noscript><link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet"></noscript>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;600;700;800&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;600;700;800&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript>
 <style>
 /* =====================================================
-   STYLES – table of contents
-   1 Tokens  2 Base  3 Buttons  4 Header  5 Hero  6 Sections & cards
-   7 About  8 Process  9 AEO/GEO  10 Projects, tools, blog  11 FAQ
-   12 Contact  13 Footer  14 Motion (hero, reveals)  15 Responsive
+   NEXORA STUDIO 37 – design system
+   VOICE   confident, warm, made by a small studio
+   IDEA    "aurora over a night city": the 37 glows like northern lights
+   COLOUR  ink night, aurora mint + electric blue, a coral spark
+   TYPE    Unbounded (display) + Manrope (text)
+   Sections: 1 tokens 2 base 3 buttons 4 header 5 hero 6 statement
+   7 services 8 shared cards 9 about 10 aeo 11 process 12 work/tools/packages
+   13 faq 14 contact 15 footer 16 cursor 17 motion 18 responsive
    ===================================================== */
 
-/* 1 TOKENS – change colors, fonts and animation speed here */
+/* 1 TOKENS */
 :root{
-  /* Nexora Studio 37 palette: deep space black, electric cyan, soft violet */
-  --bg:#05070D; --bg2:#080B14; --navy-2:#131A33; --deep:#030409;
-  --accent:#4FE3F0; --accent-2:#8B7CFF; --text:#E8EDF5; --muted:#9AA6BA;
-  --line:rgba(255,255,255,.09); --card:rgba(255,255,255,.03); --ok:#8FE0AE; --bad:#FF9B94;
-  --serif:'Geist',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;   /* headings */
-  --sans:'Geist',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
-  --mono:'Geist Mono',ui-monospace,SFMono-Regular,Menlo,monospace;
-  --radius:18px; --shadow:0 18px 50px rgba(0,0,0,.45); --ease:cubic-bezier(.2,.7,.2,1);
-  /* ANIMATION SETTINGS */
-  --stagger:90ms;   /* delay between neighbouring cards on scroll */
-  --reveal:.9s;     /* duration of each scroll reveal */
+  --bg:#07080F; --bg2:#0B0D17; --panel:#10131F; --deep:#05060B;
+  --mint:#6CF0C2; --blue:#5B8CFF; --coral:#FF8A5B;
+  --accent:var(--mint); --text:#ECEFF6; --muted:#98A0B3;
+  --line:rgba(255,255,255,.08); --line2:rgba(255,255,255,.14); --card:rgba(255,255,255,.028);
+  --ok:#8FE0AE; --bad:#FF9B94;
+  --display:'Unbounded',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  --sans:'Manrope',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  --radius:20px; --shadow:0 24px 60px rgba(0,0,0,.45); --ease:cubic-bezier(.2,.7,.2,1);
+  --aur:linear-gradient(100deg,var(--mint),var(--blue) 55%,var(--coral));
+  --stagger:80ms; --reveal:.9s;
 }
 
 /* 2 BASE */
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;scroll-padding-top:84px;-webkit-text-size-adjust:100%;color-scheme:dark}
 body{font:400 1.0625rem/1.7 var(--sans);color:var(--text);background:var(--bg);-webkit-font-smoothing:antialiased;overflow-x:hidden}
-h1,h2,h3{font-family:var(--serif);color:#F4F7FB;line-height:1.1;font-weight:700;letter-spacing:-.025em;text-wrap:balance}
-h2{font-size:clamp(1.9rem,4.2vw,2.8rem);margin-bottom:.7rem}
-h2{font-size:clamp(2rem,4.6vw,3.2rem)}
-h2::after{content:"";display:block;width:64px;height:2px;border-radius:2px;background:linear-gradient(90deg,var(--accent),var(--accent-2));margin-top:1rem}
-h3{font-size:1.2rem}
-p{max-width:64ch}
+h1,h2,h3{font-family:var(--display);color:#F6F8FC;line-height:1.1;font-weight:600;letter-spacing:-.02em;text-wrap:balance}
+h2{font-size:clamp(1.8rem,4vw,3rem);margin-bottom:.9rem}
+h3{font-size:1.12rem;font-weight:600}
+p{max-width:66ch}
 ul,ol{list-style:none}
 a{color:inherit}
 img,svg{max-width:100%;display:block}
-:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:6px}
-.wrap{width:min(1120px,92%);margin-inline:auto}
-section{padding:clamp(64px,9vw,104px) 0}
-main>section:nth-of-type(even){background:var(--bg2)}
-main>section{border-top:1px solid rgba(255,255,255,.05)}
-.sec-head{margin-bottom:2.6rem}
+:focus-visible{outline:2px solid var(--mint);outline-offset:3px;border-radius:8px}
+::selection{background:rgba(108,240,194,.3)}
+.wrap{width:min(1180px,92%);margin-inline:auto}
+section{padding:clamp(72px,10vw,120px) 0;position:relative}
+.sec-head{margin-bottom:clamp(2rem,4vw,3.2rem);max-width:760px}
+.label{display:inline-flex;align-items:center;gap:.6rem;font:600 .9rem var(--sans);color:var(--mint);margin-bottom:1rem}
+.label::before{content:"";width:22px;height:2px;border-radius:2px;background:var(--aur)}
 .lead{color:var(--muted);font-size:1.1rem}
-.link{color:var(--accent);text-decoration:underline;text-underline-offset:3px}
+.link{color:var(--mint);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
 .link:hover{color:#fff}
-.skip{position:absolute;left:1rem;top:-60px;background:var(--accent);color:var(--bg);padding:.7rem 1.1rem;border-radius:10px;font-weight:600;z-index:300;transition:top .2s}
+.skip{position:absolute;left:1rem;top:-60px;background:var(--mint);color:var(--bg);padding:.7rem 1.1rem;border-radius:10px;font-weight:700;z-index:300;transition:top .2s}
 .skip:focus{top:1rem}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.bi{width:18px;height:18px;flex:none;transition:transform .3s var(--ease)}
 
 /* 3 BUTTONS */
-.btn{position:relative;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-height:48px;padding:.8rem 1.7rem;border-radius:999px;font:600 1rem var(--sans);border:2px solid transparent;cursor:pointer;text-decoration:none;transition:transform .25s var(--ease),background .25s,color .25s,box-shadow .25s}
-.btn:hover{transform:translateY(-3px)}
-.btn:active{transform:scale(.98)}
-.btn::before{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.35) 50%,transparent 70%);transform:translateX(-120%);transition:transform .7s var(--ease)}
-.btn:hover::before{transform:translateX(120%)}
+.btn{position:relative;overflow:hidden;isolation:isolate;display:inline-flex;align-items:center;justify-content:center;gap:.55rem;min-height:50px;padding:.8rem 1.6rem;border-radius:14px;font:700 1rem var(--sans);border:1px solid transparent;cursor:pointer;text-decoration:none;transition:transform .3s var(--ease),box-shadow .3s,background .3s,color .3s,border-color .3s}
+.btn:hover{transform:translateY(-2px)}.btn:active{transform:scale(.98)}
+.btn:hover .bi{transform:translateX(4px)}
 .btn[disabled]{opacity:.7;cursor:progress;transform:none}
-.btn-gold{background:var(--accent);color:#04121A}
-.btn-gold:hover{background:#9df3fa;box-shadow:0 12px 28px rgba(79,227,240,.35)}
-.btn-ghost{border-color:rgba(255,255,255,.5);color:#fff}
-.btn-ghost:hover{background:#fff;color:var(--bg)}
+.btn-gold{background:var(--mint);color:#04140E;box-shadow:0 10px 30px rgba(108,240,194,.22)}
+.btn-gold::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--aur);opacity:0;transition:opacity .35s}
+.btn-gold:hover::before{opacity:1}
+.btn-gold:hover{color:#05060B;box-shadow:0 14px 40px rgba(91,140,255,.3)}
+.btn-ghost{border-color:var(--line2);color:#fff;background:rgba(255,255,255,.03)}
+.btn-ghost:hover{border-color:var(--mint);background:rgba(108,240,194,.06)}
 
-/* 4 HEADER + NAVIGATION */
-.site-header{position:fixed;inset:0 0 auto 0;z-index:50;transition:background .3s,box-shadow .3s}
-.site-header.solid{background:rgba(5,7,13,.97);box-shadow:0 4px 24px rgba(0,0,0,.35)}
-@supports(backdrop-filter:blur(8px)){.site-header.solid{background:rgba(5,7,13,.82);backdrop-filter:blur(10px)}}
-.nav{display:flex;align-items:center;justify-content:space-between;height:72px}
-.logo{display:flex;align-items:center;gap:.65rem;font:600 1.12rem var(--sans);letter-spacing:-.01em;color:#fff;text-decoration:none}
-.mono{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:10px;border:1px solid rgba(79,227,240,.45);background:rgba(79,227,240,.08);color:var(--accent);font:500 .8rem var(--mono);box-shadow:inset 0 0 12px rgba(79,227,240,.15)}
-.logo b{color:var(--accent);font-weight:700}
-.links{display:flex;gap:1.1rem}
-.links a{position:relative;color:rgba(255,255,255,.85);text-decoration:none;font-weight:500;font-size:.93rem;padding:.4rem 0;transition:color .2s}
-.links a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--accent);transform:scaleX(0);transform-origin:left;transition:transform .3s var(--ease)}
+/* 4 HEADER */
+.site-header{position:fixed;inset:0 0 auto 0;z-index:50;transition:background .3s,border-color .3s;border-bottom:1px solid transparent}
+.site-header.solid{background:rgba(7,8,15,.94);border-bottom-color:var(--line)}
+@supports(backdrop-filter:blur(8px)){.site-header.solid{background:rgba(7,8,15,.72);backdrop-filter:blur(14px) saturate(140%)}}
+.nav{display:flex;align-items:center;justify-content:space-between;height:74px;gap:1rem}
+.logo{display:flex;align-items:center;gap:.6rem;font:700 1.05rem var(--display);letter-spacing:-.01em;color:#fff;text-decoration:none}
+.logo-s{font:600 .95rem var(--sans);color:var(--muted);letter-spacing:0}
+.mark{position:relative;width:30px;height:30px;border-radius:50%;background:conic-gradient(from 200deg,var(--mint),var(--blue),var(--coral),var(--mint));flex:none}
+.mark::after{content:"";position:absolute;inset:5px;border-radius:50%;background:var(--bg)}
+.mark::before{content:"";position:absolute;inset:11px;border-radius:50%;background:var(--mint);z-index:1;box-shadow:0 0 10px var(--mint)}
+.links{display:flex;align-items:center;gap:1.4rem}
+.links a{position:relative;color:rgba(236,239,246,.78);text-decoration:none;font-weight:600;font-size:.93rem;padding:.4rem 0;transition:color .2s}
+.links a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;border-radius:2px;background:var(--aur);transform:scaleX(0);transform-origin:left;transition:transform .35s var(--ease)}
 .links a:hover,.links a[aria-current=true]{color:#fff}
 .links a:hover::after,.links a[aria-current=true]::after{transform:scaleX(1)}
-.burger{display:none;background:none;border:0;width:48px;height:48px;cursor:pointer;border-radius:50%}
-.burger span{display:block;width:24px;height:2px;background:#fff;margin:5px auto;transition:transform .3s,opacity .3s}
+.nav-cta a{padding:.55rem 1rem;border:1px solid var(--line2);border-radius:12px;color:#fff}
+.nav-cta a::after{display:none}
+.nav-cta a:hover{border-color:var(--mint);background:rgba(108,240,194,.08)}
+.burger{display:none;background:none;border:0;width:48px;height:48px;cursor:pointer;border-radius:12px}
+.burger span{display:block;width:22px;height:2px;background:#fff;margin:5px auto;transition:transform .3s,opacity .3s}
 .burger[aria-expanded=true] span:nth-child(1){transform:translateY(7px) rotate(45deg)}
 .burger[aria-expanded=true] span:nth-child(2){opacity:0}
 .burger[aria-expanded=true] span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
-.progress{height:3px;width:0;background:var(--accent)}
+.progress{height:2px;width:0;background:var(--aur)}
 
-/* 5 HERO – centred animated "37" (inspired by modern AI-studio sites, built from scratch) */
-#home{position:relative;overflow:hidden;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:104px 0 0;text-align:center;border-top:0;
-  background:radial-gradient(760px 460px at 50% 36%,rgba(79,227,240,.11),transparent 65%),radial-gradient(640px 380px at 85% 92%,rgba(139,124,255,.12),transparent 70%),radial-gradient(520px 320px at 8% 80%,rgba(79,227,240,.06),transparent 70%),var(--bg)}
-#net{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:.7}
-.gridlines{position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);background-size:64px 64px;-webkit-mask-image:radial-gradient(ellipse 70% 60% at 50% 42%,#000 10%,transparent 75%);mask-image:radial-gradient(ellipse 70% 60% at 50% 42%,#000 10%,transparent 75%)}
+/* 5 HERO */
+#home{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:center;overflow:hidden;padding:104px 0 0;background:var(--bg)}
+.aurora{position:absolute;inset:-10% -10% 30%;pointer-events:none;filter:blur(70px);opacity:.75}
+.aurora i{position:absolute;border-radius:50%}
+.a1{width:55vw;height:34vw;left:5%;top:0;background:radial-gradient(closest-side,rgba(108,240,194,.38),transparent)}
+.a2{width:50vw;height:30vw;right:0;top:8%;background:radial-gradient(closest-side,rgba(91,140,255,.42),transparent)}
+.a3{width:30vw;height:22vw;left:40%;top:28%;background:radial-gradient(closest-side,rgba(255,138,91,.22),transparent)}
+#stars{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .hero{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center}
-.eyebrow{display:inline-flex;align-items:center;gap:.6rem;padding:.45rem 1rem;border:1px solid rgba(79,227,240,.28);border-radius:999px;background:rgba(79,227,240,.06);font:500 .74rem/1.4 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--accent)}
-.eyebrow i{width:7px;height:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 10px var(--accent)}
-.stage{position:relative;width:min(600px,90vw);aspect-ratio:16/10;margin:.2rem 0 -.6rem;perspective:1000px}
-.n37{position:relative;z-index:2;width:100%;height:100%;overflow:visible;transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .5s var(--ease)}
-.n37 text{font-family:var(--sans);font-weight:800;font-size:330px;letter-spacing:-18px}
-.n37 .s{fill:none;stroke:url(#g37);stroke-width:2.2;stroke-linejoin:round}
-.n37 .f{fill:url(#g37f)}
-.n37 .halo{fill:url(#g37);filter:url(#blur37);opacity:.45}
-.orbits{position:absolute;left:50%;top:50%;width:112%;aspect-ratio:1;transform:translate(-50%,-50%) rotate(-14deg) scaleY(.3);pointer-events:none;z-index:1}
-.orbits span{position:absolute;inset:0;border-radius:50%;border:1px solid rgba(79,227,240,.18)}
-.orbits span:nth-child(2){inset:9%;border-color:rgba(139,124,255,.22)}
-.orbits span::after{content:"";position:absolute;left:50%;top:-5px;width:10px;height:10px;margin-left:-5px;border-radius:50%;background:var(--accent);box-shadow:0 0 14px 3px rgba(79,227,240,.7)}
-.orbits span:nth-child(2)::after{background:var(--accent-2);box-shadow:0 0 14px 3px rgba(139,124,255,.7)}
-.h1{font-size:clamp(2rem,4.8vw,3.6rem);font-weight:700;letter-spacing:-.035em;line-height:1.05;max-width:17ch;margin:0 auto 1.2rem}
-.h1 .brandline{display:block;font:500 clamp(.8rem,1.4vw,.95rem)/1.4 var(--mono);letter-spacing:.32em;text-transform:uppercase;color:var(--muted);margin-bottom:1rem}
-.h1 em{font-style:normal;background:linear-gradient(95deg,var(--accent),var(--accent-2));-webkit-background-clip:text;background-clip:text;color:transparent}
-.hero-text{color:rgba(232,237,245,.78);font-size:1.12rem;margin:0 auto 2rem;max-width:58ch}
-.cta{display:flex;gap:1rem;flex-wrap:wrap;justify-content:center}
-.fine{margin:1.3rem auto 0;font:400 .78rem/1.6 var(--mono);letter-spacing:.06em;color:var(--muted)}
-.marquee{position:relative;z-index:1;margin-top:clamp(2.6rem,7vh,4.5rem);border-block:1px solid var(--line);overflow:hidden;background:rgba(255,255,255,.015);-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
-.marquee ul{display:flex;width:max-content}
-.marquee li{display:flex;align-items:center;gap:2.6rem;padding:1.05rem 0 1.05rem 2.6rem;white-space:nowrap;color:rgba(232,237,245,.75);font-weight:500}
-.marquee li::after{content:"✦";color:var(--accent);font-size:.8rem}
-.marquee li:nth-child(even)::after{color:var(--accent-2)}
-/* Photo now lives in the About section */
-.photo{position:relative;justify-self:center;width:min(300px,82%);aspect-ratio:4/5;margin:0 auto 1.6rem}
-.photo::before{content:"";position:absolute;inset:16px -16px -16px 16px;border:1px solid rgba(139,124,255,.4);border-radius:24px}
-.frame{position:absolute;inset:0;overflow:hidden;border-radius:24px;background:linear-gradient(160deg,#111a33,#070a12);border:1px solid rgba(79,227,240,.5);box-shadow:0 30px 70px rgba(0,0,0,.55),0 0 40px rgba(79,227,240,.12)}
+.hero-label{margin:0}
+.stage{position:relative;width:min(1180px,100%);aspect-ratio:12/4.7;margin:.2rem 0 .6rem;perspective:1100px}
+.threads{position:absolute;inset:-6% -4%;width:108%;height:112%;pointer-events:none;z-index:3;-webkit-mask-image:linear-gradient(90deg,transparent,#000 15%,#000 85%,transparent);mask-image:linear-gradient(90deg,transparent,#000 15%,#000 85%,transparent)}
+.th{fill:none;stroke-width:2;stroke-linecap:round;opacity:.95}
+.th.b{stroke-width:1.2}.th.c{stroke-width:1;stroke-dasharray:2 10;opacity:.6}
+.n37{position:absolute;left:50%;top:50%;width:min(70%,760px);height:auto;aspect-ratio:760/420;translate:-50% -50%;overflow:visible;z-index:2;transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .6s var(--ease)}
+.n37 .t{font-family:var(--display);font-weight:800;font-size:370px;letter-spacing:-10px}
+.n37 .f{fill:url(#aur)}
+.n37 .s{fill:none;stroke:#fff;stroke-opacity:.85;stroke-width:1.6}
+.n37 .halo{fill:url(#aur);filter:url(#soft);opacity:.55}
+.sweep{mix-blend-mode:overlay}
+.lines37 rect{fill:rgba(7,8,15,.35)}
+.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(1.5rem,4vw,4rem);align-items:end;width:100%;margin-top:.4rem}
+.h1{font-size:clamp(1.9rem,3.5vw,3rem);line-height:1.04;letter-spacing:-.035em;font-weight:700}
+.brandline{display:block;font:600 .95rem var(--sans);letter-spacing:0;color:var(--muted);margin-bottom:.8rem}
+.hero-text{color:rgba(236,239,246,.8);font-size:1.08rem;margin-bottom:1.6rem}
+.cta{display:flex;gap:.8rem;flex-wrap:wrap}
+.fine{margin-top:1.1rem;font-size:.88rem;color:var(--muted)}
+.crafts-nav{position:relative;z-index:1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:min(1180px,92%);margin:clamp(2.4rem,6vh,4rem) auto 0;border-top:1px solid var(--line)}
+.crafts-nav a{display:grid;grid-template-columns:auto 1fr;column-gap:.8rem;align-items:center;padding:1.3rem 1rem 1.5rem;text-decoration:none;border-right:1px solid var(--line);transition:background .3s}
+.crafts-nav a:last-child{border-right:0}
+.crafts-nav svg{grid-row:span 2;width:22px;height:22px;color:var(--mint);transition:transform .35s var(--ease)}
+.crafts-nav span{font:600 1rem var(--display);color:#fff}
+.crafts-nav small{color:var(--muted);font-size:.85rem}
+.crafts-nav a:hover{background:linear-gradient(180deg,rgba(108,240,194,.07),transparent)}
+.crafts-nav a:hover svg{transform:translateY(-3px) scale(1.1)}
+
+/* 6 STATEMENT */
+.statement{padding:clamp(80px,12vw,150px) 0;background:var(--bg)}
+.big{font:600 clamp(1.5rem,3.4vw,2.6rem)/1.3 var(--display);letter-spacing:-.025em;max-width:28ch;color:#F6F8FC}
+.big .wd{opacity:.18;transition:opacity .4s}
+.big .wd.lit{opacity:1}
+
+/* 7 SERVICES: three crafts that open wider on hover */
+#services{background:var(--bg2)}
+.crafts{display:flex;gap:1rem;min-height:560px}
+.craft{position:relative;flex:1 1 0;display:flex;flex-direction:column;overflow:hidden;border-radius:24px;border:1px solid var(--line);background:linear-gradient(180deg,rgba(255,255,255,.04),rgba(255,255,255,.01));transition:flex-grow .6s var(--ease),border-color .4s,box-shadow .4s}
+.craft:hover,.craft:focus-within{flex-grow:1.5;border-color:rgba(108,240,194,.35);box-shadow:0 30px 70px rgba(0,0,0,.45)}
+.craft-vis{height:230px;padding:1.4rem;display:grid;place-items:center;border-bottom:1px solid var(--line);background:radial-gradient(400px 200px at 70% 0,rgba(91,140,255,.2),transparent 70%),radial-gradient(300px 180px at 10% 100%,rgba(108,240,194,.14),transparent 70%)}
+#craft-video .craft-vis{background:radial-gradient(400px 200px at 30% 0,rgba(255,138,91,.18),transparent 70%),radial-gradient(300px 180px at 90% 100%,rgba(91,140,255,.18),transparent 70%)}
+#craft-search .craft-vis{background:radial-gradient(400px 200px at 50% 0,rgba(108,240,194,.2),transparent 70%)}
+.craft-body{padding:1.6rem;display:flex;flex-direction:column;flex:1}
+.craft-body h3{font-size:1.5rem}
+.craft-body>p{color:var(--muted);margin:.5rem 0 1.1rem}
+.craft-list{display:grid;gap:.7rem;margin-bottom:1.4rem}
+.craft-list li{display:grid;gap:.1rem;padding-left:1rem;border-left:2px solid var(--line2);transition:border-color .3s}
+.craft-list li:hover{border-color:var(--mint)}
+.craft-list b{font-weight:700;color:#fff;font-size:.98rem}
+.craft-list span{color:var(--muted);font-size:.92rem;line-height:1.5}
+.more{display:inline-flex;align-items:center;gap:.4rem;margin-top:auto;color:var(--mint);font-weight:700;text-decoration:none}
+.more:hover .bi{transform:translateX(4px)}
+/* web visual */
+.bw{width:100%;max-width:340px;border-radius:12px;border:1px solid var(--line2);background:#0A0C16;overflow:hidden;box-shadow:0 20px 40px rgba(0,0,0,.45)}
+.bw-bar{display:flex;align-items:center;gap:5px;padding:.5rem .7rem;border-bottom:1px solid var(--line)}
+.bw-bar i{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.18)}
+.bw-bar span{margin-left:.5rem;flex:1;padding:.1rem .6rem;border-radius:6px;background:rgba(255,255,255,.05);font-size:.68rem;color:var(--muted)}
+.bw-body{padding:.8rem;display:grid;gap:.7rem}
+.sk span,.sk b,.sk em{display:block;border-radius:5px;background:rgba(255,255,255,.09)}
+.sk-nav{display:flex;align-items:center;gap:.5rem}.sk-nav b{width:20px;height:20px;border-radius:50%;background:var(--aur)}.sk-nav span{height:6px;width:32px}.sk-nav b+span{margin-left:auto}
+.sk-hero{display:grid;gap:.4rem;padding:.8rem;border-radius:8px;background:radial-gradient(200px 80px at 80% 20%,rgba(91,140,255,.3),transparent 70%),rgba(255,255,255,.03)}
+.sk-hero .l1,.sk-hero .l2{height:12px;background:rgba(255,255,255,.24)}.sk-hero .l1{width:80%}.sk-hero .l2{width:55%}.sk-hero .l3{height:6px;width:70%}
+.sk-hero em{height:18px;width:74px;border-radius:6px;margin-top:.3rem;background:var(--mint)}
+.sk-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem}.sk-cards span{height:40px;border-radius:6px;background:rgba(255,255,255,.05);border:1px solid var(--line)}
+/* video visual */
+.vid{width:100%;max-width:340px;display:grid;gap:.7rem}
+.vid-frame{position:relative;height:110px;border-radius:12px;border:1px solid var(--line2);background:linear-gradient(135deg,#1a2240,#0b0e1a 60%),#0b0e1a;overflow:hidden}
+.vid-frame::before{content:"";position:absolute;inset:0;background:radial-gradient(120px 70px at 30% 60%,rgba(255,138,91,.35),transparent 70%),radial-gradient(140px 80px at 75% 30%,rgba(108,240,194,.25),transparent 70%)}
+.vid-cap{position:absolute;left:50%;bottom:10px;translate:-50% 0;padding:.15rem .6rem;border-radius:6px;background:rgba(0,0,0,.55);font-size:.7rem;font-weight:700;color:#fff;white-space:nowrap}
+.vid-play{position:absolute;left:50%;top:42%;translate:-50% -50%;width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3)}
+.vid-play::after{content:"";position:absolute;left:13px;top:10px;border:7px solid transparent;border-left:11px solid #fff;border-right:0}
+.tl{position:relative;display:grid;gap:5px;padding:.6rem;border-radius:10px;border:1px solid var(--line);background:#0A0C16}
+.tr{display:flex;gap:4px;height:14px}
+.tr i{width:var(--w);border-radius:4px;background:rgba(91,140,255,.55)}
+.tr.t2 i{background:rgba(108,240,194,.5)}.tr.t3 i{background:rgba(255,138,91,.45)}
+.ph{position:absolute;top:4px;bottom:4px;left:12%;width:2px;border-radius:2px;background:#fff;box-shadow:0 0 8px #fff}
+/* search visual */
+.srch{width:100%;max-width:340px;display:grid;gap:.6rem}
+.sbar{display:flex;align-items:center;gap:.5rem;padding:.6rem .8rem;border-radius:999px;border:1px solid var(--line2);background:#0A0C16;font-size:.85rem;color:#fff}
+.sbar svg{width:16px;height:16px;color:var(--muted);flex:none}
+.typed{display:inline-block;overflow:hidden;white-space:nowrap;border-right:2px solid var(--mint);width:20ch}
+.res{display:grid;gap:.45rem}
+.r{display:grid;gap:4px;padding:.55rem .7rem;border-radius:10px;border:1px solid var(--line);background:rgba(255,255,255,.03)}
+.r b{display:block;height:8px;width:45%;border-radius:4px;background:rgba(91,140,255,.6);font-size:.78rem}
+.r span{display:block;height:6px;width:85%;border-radius:4px;background:rgba(255,255,255,.08)}
+.r.on{border-color:rgba(108,240,194,.5);background:rgba(108,240,194,.07)}
+.r.on b{height:auto;width:auto;background:none;color:var(--mint);font-weight:700}
+.r .s{width:60%}
+
+/* 8 SHARED CARDS (why, tools, work, packages, articles) */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(270px,100%),1fr));gap:1rem}
+.grid.sm{grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr))}
+.card{position:relative;overflow:hidden;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:1.6rem;transition:transform .4s var(--ease),border-color .4s,background .4s}
+.card::after{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;background:radial-gradient(240px circle at var(--mx,50%) var(--my,0%),rgba(108,240,194,.1),transparent 65%);opacity:0;transition:opacity .35s}
+.card:hover{transform:translateY(-4px);border-color:rgba(108,240,194,.3);background:rgba(255,255,255,.04)}
+.card:hover::after{opacity:1}
+.card p{color:var(--muted);font-size:.97rem;margin-top:.5rem}
+.ico{display:grid;place-items:center;width:46px;height:46px;border-radius:14px;background:rgba(108,240,194,.08);border:1px solid rgba(108,240,194,.2);color:var(--mint);font:700 .82rem var(--display);margin-bottom:1.1rem;transition:transform .4s var(--ease)}
+.card:hover .ico{transform:rotate(-8deg) scale(1.06)}
+.badge{display:inline-block;background:rgba(108,240,194,.1);color:var(--mint);border:1px solid rgba(108,240,194,.25);padding:.18rem .7rem;border-radius:999px;font-size:.78rem;font-weight:700}
+.note{margin-top:1.6rem;font-size:.95rem;color:var(--muted)}
+.tick li{position:relative;padding-left:1.8rem;color:var(--muted)}
+.tick li+li{margin-top:.55rem}
+.tick li::before{content:"";position:absolute;left:0;top:.45em;width:14px;height:8px;border-left:2px solid var(--mint);border-bottom:2px solid var(--mint);transform:rotate(-45deg)}
+#why{background:var(--bg2)}
+#why .card h3{font-size:1.02rem}
+
+/* 9 ABOUT */
+.about{display:grid;grid-template-columns:1.2fr .8fr;gap:clamp(2rem,6vw,5rem);align-items:start}
+.about p{color:var(--muted)}.about p+p{margin-top:1rem}
+.answer{border:1px solid var(--line);border-radius:var(--radius);padding:1.3rem 1.5rem;margin-bottom:1.6rem;background:linear-gradient(135deg,rgba(108,240,194,.08),rgba(91,140,255,.05))}
+.answer h3{font:700 1rem var(--sans);color:var(--mint);margin-bottom:.4rem}
+.about .answer p{color:var(--text)}
+.photo{position:relative;width:min(300px,80%);aspect-ratio:4/5;margin:0 auto 1.6rem}
+.photo::before{content:"";position:absolute;inset:-2px;border-radius:26px;background:conic-gradient(from 180deg,var(--mint),var(--blue),var(--coral),var(--mint));filter:blur(18px);opacity:.45}
+.frame{position:absolute;inset:0;overflow:hidden;border-radius:24px;background:#0d1020;border:1px solid var(--line2)}
 .frame picture{display:block;width:100%;height:100%}.frame img{width:100%;height:100%;object-fit:cover}
+.facts{display:grid;gap:.6rem}
+.facts div{display:grid;grid-template-columns:7.5em 1fr;gap:.8rem;padding:.75rem 0;border-bottom:1px solid var(--line)}
+.facts dt{font-size:.88rem;color:var(--muted)}
+.facts dd{font-weight:700;color:#fff}
 
-/* 6 SECTIONS & CARDS */
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:1.3rem}
-.grid.sm{grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
-.card{position:relative;overflow:hidden;background:linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,.012));border:1px solid var(--line);border-radius:var(--radius);padding:1.7rem;transition:transform .3s var(--ease),box-shadow .3s,border-color .3s}
-.card::before{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:linear-gradient(90deg,var(--accent),var(--accent-2));transform:scaleX(0);transform-origin:left;transition:transform .4s var(--ease)}
-.card:hover{transform:translateY(-6px);border-color:rgba(79,227,240,.6);box-shadow:var(--shadow),0 0 0 1px rgba(79,227,240,.15)}
-.card:hover::before{transform:scaleX(1)}
-.card p{color:var(--muted);font-size:.98rem;margin-top:.5rem}
-.ico{display:grid;place-items:center;width:50px;height:50px;border-radius:14px;background:rgba(79,227,240,.08);border:1px solid rgba(79,227,240,.22);color:var(--accent);font:500 .85rem var(--mono);margin-bottom:1.1rem}
-.badge{display:inline-block;font-family:var(--mono)!important;letter-spacing:.04em;background:rgba(79,227,240,.14);color:var(--accent);border:1px solid var(--line);padding:.2rem .7rem;border-radius:999px;font-size:.8rem;font-weight:600}
-.note{margin-top:1.6rem;font-size:.92rem;color:var(--muted)}
-.tick li{position:relative;padding-left:1.9rem;color:var(--muted)}
-.tick li+li{margin-top:.6rem}
-.tick li::before{content:"✓";position:absolute;left:0;color:var(--accent);font-weight:700}
-
-/* 7 ABOUT */
-.about{display:grid;grid-template-columns:1.2fr .8fr;gap:clamp(2rem,6vw,4.5rem);align-items:start}
-.about p+p{margin-top:1rem}
-.about p{color:var(--muted)}
-.facts{display:grid;gap:.9rem}
-.facts div{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:14px;padding:1rem 1.3rem;transition:transform .25s var(--ease)}
-.facts div:hover{transform:translateX(6px)}
-.facts dt{font:500 .74rem var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
-.facts dd{font:600 1.02rem var(--sans);color:#fff}
-
-/* 8 PROCESS (a true sequence, so numbers are meaningful) */
-.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1.3rem}
-.num{font:500 .85rem/1 var(--mono);letter-spacing:.14em;color:var(--accent);margin-bottom:1rem}
-.num::before{content:"STEP 0"}
-
-/* 9 AEO / GEO */
-#aeo-geo{position:relative;padding-block:clamp(96px,12vw,140px);background:radial-gradient(700px 360px at 85% 0,var(--navy-2),transparent 70%),var(--bg)!important}
-#aeo-geo .wrap{position:relative;z-index:2}
-.tabs{display:inline-flex;background:rgba(255,255,255,.08);border-radius:999px;padding:5px;margin-bottom:2rem}
-.tabs button{min-height:44px;background:none;border:0;color:rgba(255,255,255,.85);padding:.6rem 1.5rem;border-radius:999px;font:600 1rem var(--sans);cursor:pointer;transition:background .25s,color .25s}
+/* 10 AEO / GEO */
+#aeo-geo{background:radial-gradient(700px 360px at 90% 0,rgba(91,140,255,.14),transparent 70%),var(--bg)}
+.tabs{display:inline-flex;background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:14px;padding:5px;margin-bottom:2rem}
+.tabs button{min-height:44px;background:none;border:0;color:rgba(236,239,246,.8);padding:.55rem 1.5rem;border-radius:10px;font:700 1rem var(--sans);cursor:pointer;transition:background .25s,color .25s}
 .tabs button:hover{color:#fff}
-.tabs button[aria-selected=true]{background:var(--accent);color:#04121A}
+.tabs button[aria-selected=true]{background:var(--mint);color:#04140E}
 .panel{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center}
 .panel.swap{animation:rise .5s var(--ease)}
 .panel[hidden]{display:none}
-.panel h3{font-size:clamp(1.4rem,2.6vw,2rem);color:var(--accent);line-height:1.3}
+.panel h3{font-size:clamp(1.3rem,2.4vw,1.8rem)}
 .panel p{color:var(--muted);margin-top:.8rem}
-.principles{margin-top:2.8rem}
-.callout{margin-top:1.6rem;border:1px solid var(--accent);border-radius:var(--radius);padding:1.2rem 1.5rem;background:rgba(79,227,240,.07)}
+.principles{margin-top:2.6rem}
+.callout{margin-top:1.6rem;border:1px solid rgba(255,138,91,.35);border-radius:var(--radius);padding:1.2rem 1.5rem;background:rgba(255,138,91,.06)}
+.callout strong{color:var(--coral)}
 
-/* 10 PROJECTS, TOOLS, BLOG */
-.cover{height:130px;margin:-1.7rem -1.7rem 1.3rem;background:linear-gradient(135deg,var(--navy-2),var(--bg) 70%);position:relative}
-.cover::after{content:"";position:absolute;left:0;right:0;top:58%;height:1px;background:linear-gradient(90deg,transparent,var(--accent),transparent)}
-.cover .badge{position:absolute;left:1.2rem;top:1rem;background:var(--accent);color:var(--bg);border:0}
+/* 11 PROCESS: a line fills as you scroll */
+#process{background:var(--bg2)}
+.track{position:relative;height:2px;background:var(--line);border-radius:2px;margin-bottom:1.6rem;overflow:hidden}
+.track span{position:absolute;inset:0;background:var(--aur);transform-origin:left;transform:scaleX(var(--p,1))}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:1rem;counter-reset:s}
+.num{font:800 2.6rem/1 var(--display);color:transparent;-webkit-text-stroke:1px rgba(108,240,194,.6);margin-bottom:.8rem}
+
+/* 12 WORK, TOOLS, PACKAGES, ARTICLES */
+.cover{position:relative;height:150px;margin:-1.6rem -1.6rem 1.3rem;overflow:hidden;background:radial-gradient(260px 140px at 20% 30%,rgba(108,240,194,.35),transparent 70%),radial-gradient(260px 140px at 85% 80%,rgba(91,140,255,.4),transparent 70%),#0d1020}
+.case:nth-child(2) .cover,li:nth-child(2) .case .cover{background:radial-gradient(260px 140px at 80% 30%,rgba(255,138,91,.35),transparent 70%),radial-gradient(260px 140px at 15% 80%,rgba(91,140,255,.35),transparent 70%),#0d1020}
+li:nth-child(3) .case .cover{background:radial-gradient(260px 140px at 50% 20%,rgba(108,240,194,.3),transparent 70%),radial-gradient(260px 140px at 90% 90%,rgba(255,138,91,.25),transparent 70%),#0d1020}
+.cover::after{content:"37";position:absolute;right:-6px;bottom:-34px;font:800 140px/1 var(--display);color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.14);transition:transform .6s var(--ease)}
+.case:hover .cover::after{transform:translate(-10px,-8px)}
+.cover .badge{position:absolute;left:1.1rem;top:1rem;background:rgba(7,8,15,.7);color:#fff;border-color:var(--line2)}
 .case dl{display:grid;gap:.7rem;margin-top:1rem;font-size:.95rem}
-.case dt{color:var(--accent);font:500 .74rem var(--mono);letter-spacing:.1em;text-transform:uppercase}
+.case dt{color:var(--mint);font-weight:700;font-size:.85rem}
 .case dd{color:var(--muted)}
-.post .badge+.badge{margin-left:.4rem}
-.post h3{margin:.9rem 0 .2rem}
+#tools .card{padding:1.2rem 1.3rem;display:grid;grid-template-columns:auto 1fr;column-gap:1rem;align-items:center}
+#tools .ico{grid-row:span 2;margin:0}
+#tools .card p{margin:0;font-size:.9rem}
+#tools h3{font:700 1rem var(--sans);letter-spacing:0}
+#pricing{background:var(--bg2)}
+.plan{display:flex;flex-direction:column;height:100%}
+.plan .tick{margin:1.1rem 0 1.6rem}
+.plan .btn{margin-top:auto;width:100%}
+.plan .price{font:700 1.4rem var(--display);color:#fff;margin-top:.7rem}
+.plan.featured{border-color:rgba(108,240,194,.45);background:linear-gradient(180deg,rgba(108,240,194,.08),rgba(255,255,255,.02))}
+.plan .tag{position:absolute;top:1rem;right:1rem;background:var(--mint);color:#04140E;border:0}
+.post h3{margin:.9rem 0 .2rem;font-size:1.05rem;line-height:1.3}
 
-/* 11 FAQ (native <details>: works without JavaScript) */
-.faq{display:grid;gap:.8rem;max-width:820px}
-details{background:var(--card);border:1px solid var(--line);border-radius:14px;transition:border-color .25s,background .25s}
-details[open]{border-color:rgba(79,227,240,.6);background:rgba(255,255,255,.07)}
-summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:1.1rem 1.4rem;font:600 1.05rem var(--sans);color:#fff;border-radius:14px}
+/* 13 FAQ */
+.faq{display:grid;gap:.6rem;max-width:860px}
+details{border:1px solid var(--line);border-radius:16px;background:var(--card);transition:border-color .3s,background .3s}
+details[open]{border-color:rgba(108,240,194,.35);background:rgba(255,255,255,.04)}
+summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:1.1rem 1.4rem;font:700 1.02rem var(--sans);color:#fff;border-radius:16px}
 summary::-webkit-details-marker{display:none}
-summary::after{content:"+";flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:rgba(79,227,240,.16);color:var(--accent);font:400 1.3rem/1 var(--sans);transition:transform .3s var(--ease)}
-details[open] summary::after{transform:rotate(45deg)}
+summary::after{content:"+";flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:10px;border:1px solid var(--line2);color:var(--mint);font:400 1.3rem/1 var(--sans);transition:transform .35s var(--ease),background .3s}
+details[open] summary::after{transform:rotate(45deg);background:rgba(108,240,194,.12)}
 details p{padding:0 1.4rem 1.2rem;color:var(--muted)}
 
-/* 12 CONTACT */
+/* 14 CONTACT */
+#contact{background:radial-gradient(700px 400px at 0 100%,rgba(108,240,194,.12),transparent 70%),radial-gradient(600px 360px at 100% 0,rgba(91,140,255,.12),transparent 70%),var(--bg2)}
 .contact{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(2rem,6vw,4rem)}
-.info{display:grid;gap:1.1rem;margin-top:1.8rem}
+#contact h2{font-size:clamp(2rem,4.4vw,3.4rem)}
+.info{display:grid;gap:1rem;margin-top:1.8rem}
 .info li{display:flex;gap:1rem;align-items:center}
 .info .ico{margin:0;flex:none}
-.info a{text-decoration:none;border-bottom:1px solid var(--accent);transition:color .2s}
-.info a:hover{color:var(--accent)}
+.info a{text-decoration:none;border-bottom:1px solid rgba(108,240,194,.5);transition:color .2s}
+.info a:hover{color:var(--mint)}
 .info small{display:block;color:var(--muted);font-size:.82rem;line-height:1.3}
-form{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:clamp(1.5rem,4vw,2.3rem)}
-.demo{background:rgba(79,227,240,.1);border:1px solid var(--line);border-radius:10px;padding:.7rem 1rem;font-size:.92rem;margin-bottom:1.4rem}
-.field{margin-bottom:1.15rem}
-label{display:block;font-weight:600;font-size:.93rem;margin-bottom:.4rem;color:#fff}
-input,select,textarea{width:100%;min-height:48px;padding:.8rem 1rem;border:2px solid rgba(255,255,255,.18);border-radius:10px;font:inherit;color:#fff;background:rgba(255,255,255,.05);transition:border-color .2s,box-shadow .2s}
-select option{color:#05070D}
+form{background:rgba(7,8,15,.6);border:1px solid var(--line2);border-radius:24px;padding:clamp(1.5rem,4vw,2.3rem)}
+.demo{border:1px solid var(--line);border-radius:12px;padding:.7rem 1rem;font-size:.92rem;margin-bottom:1.4rem;color:var(--muted)}
+.field{margin-bottom:1.1rem}
+label{display:block;font-weight:700;font-size:.93rem;margin-bottom:.4rem;color:#fff}
+input,select,textarea{width:100%;min-height:50px;padding:.8rem 1rem;border:1px solid var(--line2);border-radius:12px;font:inherit;font-size:1rem;color:#fff;background:rgba(255,255,255,.04);transition:border-color .2s,box-shadow .2s,background .2s}
+select option{color:#07080F}
 textarea{min-height:140px;resize:vertical}
-input:focus,select:focus,textarea:focus{outline:0;border-color:var(--accent);box-shadow:0 0 0 4px rgba(79,227,240,.2)}
+input:focus,select:focus,textarea:focus{outline:0;border-color:var(--mint);background:rgba(108,240,194,.04);box-shadow:0 0 0 4px rgba(108,240,194,.14)}
 .bad input,.bad select,.bad textarea{border-color:var(--bad)}
 .row{display:flex;justify-content:space-between;gap:1rem}
 .err{color:var(--bad);font-size:.88rem;min-height:1.3em;margin-top:.25rem}
 .err:not(:empty)::before{content:"⚠ "}
 .count{font-size:.85rem;color:var(--muted);margin-top:.25rem;white-space:nowrap}
-.ok{display:none;margin-top:1.2rem;border-radius:10px;padding:1rem 1.2rem}
+.ok{display:none;margin-top:1.2rem;border-radius:12px;padding:1rem 1.2rem}
 .ok.show{display:block;animation:rise .4s var(--ease)}
-.ok.good{background:rgba(143,224,174,.12);border:1px solid rgba(143,224,174,.5);color:var(--ok)}
-.ok.warn{background:rgba(255,155,148,.1);border:1px solid rgba(255,155,148,.5);color:var(--bad)}
+.ok.good{background:rgba(143,224,174,.1);border:1px solid rgba(143,224,174,.45);color:var(--ok)}
+.ok.warn{background:rgba(255,155,148,.08);border:1px solid rgba(255,155,148,.45);color:var(--bad)}
+.cta-row{display:flex;gap:.8rem;flex-wrap:wrap}
 
-/* 13 FOOTER + BACK TO TOP */
-.site-footer{background:var(--deep);color:var(--muted);padding:3rem 0 2rem;border-top:1px solid var(--line)}
-.foot{display:grid;gap:1.4rem;justify-items:center;text-align:center}
-.foot-nav{display:flex;flex-wrap:wrap;justify-content:center;gap:.4rem 1.4rem}
+/* 15 FOOTER */
+.site-footer{background:var(--deep);color:var(--muted);padding:3.5rem 0 1.6rem;border-top:1px solid var(--line);overflow:hidden}
+.foot-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1.4rem}
+.foot-nav{display:flex;flex-wrap:wrap;gap:.4rem 1.3rem}
 .foot-nav a{text-decoration:none;font-size:.95rem;transition:color .2s}
-.foot-nav a:hover{color:var(--accent)}
-.social{display:flex;gap:.8rem}
-.social a{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;border:1px solid rgba(255,255,255,.3);color:#fff;font-weight:700;text-decoration:none;transition:background .25s,color .25s,transform .25s var(--ease)}
-.social a:hover{background:var(--accent);color:var(--bg);transform:translateY(-3px)}
-.legal{font-size:.88rem;margin-inline:auto}
-.totop{position:fixed;right:1.2rem;bottom:1.2rem;width:48px;height:48px;border-radius:50%;border:0;background:var(--accent);color:var(--bg);font-size:1.3rem;font-weight:700;cursor:pointer;box-shadow:var(--shadow);z-index:40;transition:transform .25s var(--ease)}
-.totop:hover{transform:translateY(-4px)}
+.foot-nav a:hover{color:var(--mint)}
+.social{display:flex;gap:.6rem}
+.social a{display:grid;place-items:center;width:44px;height:44px;border-radius:12px;border:1px solid var(--line2);color:#fff;font-weight:700;text-decoration:none;transition:background .25s,color .25s,transform .25s var(--ease)}
+.social a:hover{background:var(--mint);color:#04140E;transform:translateY(-3px)}
+.wordmark{font:800 clamp(2.6rem,12.5vw,9.5rem)/.9 var(--display);letter-spacing:-.05em;text-align:center;margin:2.4rem 0 1.4rem;max-width:none;background:linear-gradient(180deg,rgba(255,255,255,.14),rgba(255,255,255,0));-webkit-background-clip:text;background-clip:text;color:transparent;white-space:nowrap}
+.foot-bot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.6rem;border-top:1px solid var(--line);padding-top:1.2rem}
+.legal,.updated{font-size:.85rem}
+.totop{position:fixed;right:1.2rem;bottom:1.2rem;width:48px;height:48px;border-radius:14px;border:1px solid var(--line2);background:rgba(7,8,15,.8);color:#fff;font-size:1.2rem;cursor:pointer;z-index:40;transition:transform .25s var(--ease),border-color .25s}
+.totop:hover{transform:translateY(-4px);border-color:var(--mint)}
 .totop[hidden]{display:none}
 
-/* 14 MOTION – only transform, opacity and stroke are animated.
-   Hidden start-states exist only where animation is allowed, so reduced-motion
-   visitors just see the content. */
-[data-reveal]{opacity:0;transform:translateY(28px);filter:blur(10px);transition:opacity var(--reveal) var(--ease),transform var(--reveal) var(--ease),filter var(--reveal) var(--ease);transition-delay:calc(var(--i,0) * var(--stagger))}
-[data-reveal].in{opacity:1;transform:none;filter:none}
-h2[data-reveal]::after{transform:scaleX(0);transform-origin:left}
-h2[data-reveal].in::after{transform:none;transition:transform .9s var(--ease) .35s}
+/* 16 CURSOR: a dot plus a soft aurora ring (mouse and trackpad only) */
+.cur{position:fixed;left:0;top:0;z-index:999;pointer-events:none;border-radius:50%;opacity:0;transition:opacity .3s,width .3s var(--ease),height .3s var(--ease),margin .3s var(--ease),background .3s,border-color .3s}
+.cur-dot{width:6px;height:6px;margin:-3px 0 0 -3px;background:#fff}
+.cur-ring{width:40px;height:40px;margin:-20px 0 0 -20px;border:1.5px solid rgba(108,240,194,.6);box-shadow:0 0 18px rgba(108,240,194,.25)}
+.cur-on .cur{opacity:1}
+.cur-ring.big{width:64px;height:64px;margin:-32px 0 0 -32px;border-color:var(--blue);background:rgba(91,140,255,.1)}
+.cur-ring.down{width:28px;height:28px;margin:-14px 0 0 -14px}
+
+/* 17 MOTION – only transform, opacity and stroke move. Reduced-motion visitors see everything still. */
+[data-reveal]{opacity:0;transform:translateY(34px);clip-path:inset(0 0 12% 0 round 20px);transition:opacity var(--reveal) var(--ease),transform var(--reveal) var(--ease),clip-path var(--reveal) var(--ease);transition-delay:calc(var(--i,0) * var(--stagger))}
+[data-reveal].in{opacity:1;transform:none;clip-path:inset(0 0 0 0 round 20px)}
 @media (prefers-reduced-motion:no-preference){
   .site-header{animation:dropIn .9s var(--ease) .1s both}
-  .eyebrow{animation:rise .8s var(--ease) .15s both}
-  .eyebrow i{animation:blink 2.2s ease-in-out infinite}
-  /* the 37: outline draws itself, then the gradient fill fades in, then it floats and glows */
-  .n37 .s{stroke-dasharray:1600;stroke-dashoffset:1600;animation:draw37 2.4s cubic-bezier(.65,0,.35,1) .3s forwards}
-  .n37 .f{opacity:0;animation:fill37 1.2s var(--ease) 1.7s forwards}
-  .n37 .halo{opacity:0;animation:fill37 1.4s var(--ease) 1.9s forwards,glow37 5s ease-in-out 3.3s infinite}
-  .stage{animation:zoom37 1.6s var(--ease) .2s both}
-  .n37g{animation:float 7s ease-in-out 3s infinite}
-  .orbits span{animation:spin 18s linear infinite}
-  .orbits span:nth-child(2){animation-duration:26s;animation-direction:reverse}
-  .orbits{animation:fadeIn 1.4s var(--ease) 1.4s both}
-  .h1{animation:rise .9s var(--ease) 1.2s both}
-  .hero-text{animation:rise .9s var(--ease) 1.4s both}
-  .cta{animation:rise .9s var(--ease) 1.55s both}
-  .fine{animation:rise .9s var(--ease) 1.7s both}
-  .marquee{animation:fadeIn 1s var(--ease) 1.8s both}
-  .marquee ul{animation:marq 40s linear infinite}
-  .marquee:hover ul{animation-play-state:paused}
+  .hero-label{animation:rise .8s var(--ease) .1s both}
+  .stage{animation:zoom37 1.6s var(--ease) .15s both}
+  .n37 .s{stroke-dasharray:1500;stroke-dashoffset:1500;animation:draw37 2.2s cubic-bezier(.65,0,.35,1) .3s forwards}
+  .n37 .f{opacity:0;animation:fill37 1.2s var(--ease) 1.5s forwards}
+  .n37 .halo{opacity:0;animation:fill37 1.4s var(--ease) 1.7s forwards,glow37 6s ease-in-out 3.2s infinite}
+  .sweep{animation:sweep 5s var(--ease) 2.4s infinite}
+  .lines37 rect{animation:scan 5s linear infinite}
+  .lines37 rect:nth-child(2){animation-delay:-1.6s}.lines37 rect:nth-child(3){animation-delay:-3.2s}
+  .n37g{animation:float 8s ease-in-out 3s infinite}
+  .threads{animation:fadeIn 1.4s var(--ease) 1.4s both}
+  .th{stroke-dasharray:420 1600;animation:thread 6s linear infinite}
+  .th.b{animation-duration:8s;animation-direction:reverse}
+  .th.c{stroke-dasharray:2 10;animation:dots 3s linear infinite}
+  .a1{animation:aur 16s ease-in-out infinite alternate}
+  .a2{animation:aur 20s ease-in-out infinite alternate-reverse}
+  .a3{animation:aur 13s ease-in-out infinite alternate}
+  .h1{animation:rise .9s var(--ease) 1.1s both}
+  .hero-side{animation:rise .9s var(--ease) 1.3s both}
+  .crafts-nav{animation:rise .9s var(--ease) 1.6s both}
+  .sk-hero span,.sk-hero em,.sk-cards span{animation:build 6s var(--ease) infinite}
+  .sk-hero .l2{animation-delay:.2s}.sk-hero .l3{animation-delay:.4s}.sk-hero em{animation-delay:.6s}
+  .sk-cards span:nth-child(1){animation-delay:.8s}.sk-cards span:nth-child(2){animation-delay:1s}.sk-cards span:nth-child(3){animation-delay:1.2s}
+  .ph{animation:play 5s linear infinite}
+  .vid-cap{animation:blink 2.5s steps(1) infinite}
+  .typed{animation:type 5s steps(20) infinite,caret .8s steps(1) infinite}
+  .r{animation:rise .6s var(--ease) both}
+  .r.on{animation:pop 5s var(--ease) infinite}
 }
 @keyframes rise{from{opacity:0;transform:translateY(20px)}}
 @keyframes fadeIn{from{opacity:0}}
-@keyframes dropIn{from{opacity:0;transform:translateY(-26px)}}
+@keyframes dropIn{from{opacity:0;transform:translateY(-24px)}}
+@keyframes zoom37{from{opacity:0;transform:scale(.9)}}
 @keyframes draw37{to{stroke-dashoffset:0}}
 @keyframes fill37{to{opacity:1}}
-@keyframes glow37{0%,100%{opacity:.35}50%{opacity:.7}}
-@keyframes zoom37{from{opacity:0;transform:scale(.86);filter:blur(10px)}}
-@keyframes spin{to{transform:rotate(360deg)}}
-@keyframes marq{to{transform:translateX(-50%)}}
-@keyframes blink{50%{opacity:.25}}
-@keyframes float{50%{transform:translateY(-10px)}}
+@keyframes glow37{0%,100%{opacity:.4}50%{opacity:.75}}
+@keyframes sweep{0%{transform:translateX(0)}60%,100%{transform:translateX(1280px)}}
+@keyframes scan{from{transform:translateY(-140px)}to{transform:translateY(300px)}}
+@keyframes float{50%{transform:translateY(-8px)}}
+@keyframes thread{from{stroke-dashoffset:2020}to{stroke-dashoffset:0}}
+@keyframes dots{to{stroke-dashoffset:-24}}
+@keyframes aur{to{transform:translate3d(6%,4%,0) scale(1.15)}}
+@keyframes build{0%,6%{opacity:0;transform:translateY(6px)}16%,86%{opacity:1;transform:none}100%{opacity:0}}
+@keyframes play{from{left:4%}to{left:94%}}
+@keyframes blink{50%{opacity:0}}
+@keyframes type{0%{width:0}45%,85%{width:20ch}100%{width:0}}
+@keyframes caret{50%{border-color:transparent}}
+@keyframes pop{0%,40%{transform:none;box-shadow:none}55%,90%{transform:translateY(-2px);box-shadow:0 0 0 1px rgba(108,240,194,.5),0 8px 24px rgba(108,240,194,.15)}}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  .big .wd{opacity:1}
 }
 
-/* 16 POLISH (added): quick answer box, card spotlight */
-.answer{background:linear-gradient(135deg,rgba(79,227,240,.12),rgba(255,255,255,.03));border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:var(--radius);padding:1.3rem 1.5rem;margin-bottom:1.6rem}
-.answer h3{font:500 .8rem var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin-bottom:.5rem}
-.about .answer p{color:var(--text)}
-.card::after{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;background:radial-gradient(260px circle at var(--mx,50%) var(--my,0%),rgba(79,227,240,.13),transparent 65%);opacity:0;transition:opacity .35s}
-.card:hover::after{opacity:1}
-.card:hover .ico{transform:translateY(-3px) rotate(-6deg);background:rgba(79,227,240,.24)}
-.ico{transition:transform .35s var(--ease),background .35s}
-.cta-row{display:flex;gap:.8rem;flex-wrap:wrap}
-.updated{font-size:.82rem;color:var(--muted);opacity:.8}
-
-/* 17 PACKAGES */
-.plan{display:flex;flex-direction:column;height:100%}
-.plan .tick{margin:1.1rem 0 1.6rem}
-.plan .btn{margin-top:auto;width:100%}
-.plan .price{font:700 1.5rem var(--sans);color:var(--accent);margin-top:.6rem}
-.plan.featured{border-color:var(--accent);box-shadow:0 0 0 1px rgba(79,227,240,.35),var(--shadow)}
-.plan .tag{position:absolute;top:1rem;right:1rem}
-
-/* 18 ROUND 2: light beams into the 37, status cards, watermark, services, cursor */
-.stage{width:min(1080px,96vw);aspect-ratio:21/10;margin:.4rem 0 -.4rem}
-.n37{position:absolute;left:50%;top:50%;width:56%;height:auto;aspect-ratio:16/10;translate:-50% -50%}
-.orbits{width:62%}
-.beams{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;-webkit-mask-image:radial-gradient(ellipse 60% 70% at 50% 50%,#000 40%,transparent 95%);mask-image:radial-gradient(ellipse 60% 70% at 50% 50%,#000 40%,transparent 95%)}
-.bl{fill:none;stroke:rgba(79,227,240,.55);stroke-width:1.4;stroke-dasharray:3 9}
-.bl.v{stroke:rgba(139,124,255,.6)}
-.wm{position:absolute;left:50%;top:46%;translate:-50% -50%;font:800 min(62vw,780px)/1 var(--sans);letter-spacing:-.06em;color:transparent;-webkit-text-stroke:1px rgba(79,227,240,.09);pointer-events:none;user-select:none;z-index:0}
-.wm-c{top:50%;left:82%;font-size:min(48vw,560px);-webkit-text-stroke-color:rgba(139,124,255,.1)}
-#contact{position:relative;overflow:hidden}#contact .wrap{position:relative;z-index:1}
-.hcard{position:absolute;z-index:3;width:212px;text-align:left;padding:.85rem 1rem;border-radius:14px;background:rgba(10,14,26,.72);border:1px solid rgba(255,255,255,.1);box-shadow:0 18px 40px rgba(0,0,0,.45);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);font-size:.82rem;line-height:1.4}
-.hc1{left:0;top:6%}.hc2{right:0;top:4%}.hc3{left:4%;bottom:2%}.hc4{right:2%;bottom:8%}
-.hc-t{display:flex;align-items:center;gap:.5rem;font-weight:600;color:#fff;font-size:.9rem}
-.hc-i{display:grid;place-items:center;width:24px;height:24px;color:var(--accent)}.hc-i.v{color:var(--accent-2)}.hc-i svg{width:18px;height:18px}
-.hc-s{color:var(--muted);margin-top:.3rem}
-.hc-bar{display:block;height:4px;margin-top:.7rem;border-radius:4px;background:rgba(255,255,255,.08);overflow:hidden}
-.hc-bar i{display:block;height:100%;width:78%;border-radius:4px;background:linear-gradient(90deg,var(--accent),var(--accent-2))}
-.hc-dots{display:inline-flex;gap:5px;margin-top:.6rem;padding:.35rem .6rem;border-radius:999px;background:rgba(139,124,255,.14)}
-.hc-dots i{width:6px;height:6px;border-radius:50%;background:var(--accent-2)}
-.hc-l{margin-top:.45rem;color:var(--muted)}.hc-l li::before{content:"✓ ";color:var(--accent)}
-/* section heads: big two-tone title on the left, text on the right */
-.sec-head.split{display:grid;grid-template-columns:1.1fr .9fr;gap:1.2rem 3rem;align-items:end}
-.sec-head.split h2{margin:0}.sec-head.split .lead{margin:0}
-h2 .dim{color:#7E8AA0}
-.ba-grid{grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
-.ba-k{display:flex;justify-content:space-between;font:500 .7rem var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin:0 0 1rem!important}
-.ba-k .on{color:var(--accent)}
-.ba h3{font-size:1.15rem}
-.flag{display:grid;grid-template-columns:1fr 1fr;gap:clamp(1.5rem,4vw,3rem);align-items:center;padding:clamp(1.6rem,4vw,3rem);margin-bottom:1.3rem;border-color:rgba(79,227,240,.28);background:radial-gradient(600px 300px at 85% 80%,rgba(79,227,240,.1),transparent 70%),linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,.01))}
-.flag-k{display:flex;align-items:center;gap:.8rem;margin:0 0 1rem!important}
-.flag-k .badge{background:var(--accent);color:#04121A;border:0}
-.flag h3{font-size:clamp(1.6rem,3vw,2.3rem);margin-bottom:.4rem}
-.flag .tick{margin:1.2rem 0 1.6rem}
-.no{font:500 .78rem var(--mono);color:var(--muted);letter-spacing:.08em}
-.bw{border-radius:14px;border:1px solid rgba(255,255,255,.12);background:#0A0E1A;overflow:hidden;box-shadow:0 30px 60px rgba(0,0,0,.5),0 0 60px rgba(79,227,240,.12)}
-.bw-bar{display:flex;align-items:center;gap:6px;padding:.6rem .8rem;border-bottom:1px solid rgba(255,255,255,.08);background:rgba(255,255,255,.03)}
-.bw-bar i{width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.18)}
-.bw-bar span{margin-left:.6rem;flex:1;padding:.2rem .7rem;border-radius:6px;background:rgba(255,255,255,.05);font:400 .72rem var(--mono);color:var(--muted)}
-.bw-body{padding:1rem;display:grid;gap:.9rem}
-.sk span,.sk b,.sk em{display:block;border-radius:6px;background:rgba(255,255,255,.08)}
-.sk-nav{display:flex;align-items:center;gap:.6rem}.sk-nav b{width:26px;height:26px;border-radius:8px;background:linear-gradient(135deg,var(--accent),var(--accent-2))}.sk-nav span{height:8px;width:42px}.sk-nav b+span{margin-left:auto}
-.sk-hero{display:grid;gap:.5rem;padding:1rem;border-radius:10px;background:radial-gradient(300px 120px at 80% 20%,rgba(139,124,255,.25),transparent 70%),rgba(255,255,255,.03)}
-.sk-hero .l1{height:16px;width:80%;background:rgba(255,255,255,.22)}.sk-hero .l2{height:16px;width:60%;background:rgba(255,255,255,.22)}.sk-hero .l3{height:8px;width:70%}
-.sk-hero em{height:24px;width:96px;border-radius:999px;margin-top:.4rem;background:var(--accent)}
-.sk-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:.6rem}.sk-cards span{height:58px;border-radius:8px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.07)}
-.bw-chips{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1rem}
-.bw-chips span{font:500 .72rem var(--mono);letter-spacing:.06em;color:var(--accent);padding:.3rem .7rem;border-radius:999px;border:1px solid rgba(79,227,240,.3);background:rgba(79,227,240,.06)}
-.vis-note{font-size:.75rem;color:var(--muted);opacity:.7;margin-top:.5rem}
-.svc-grid{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
-.svc{display:flex;flex-direction:column;height:100%}
-.svc-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:1.1rem}
-.svc .ico{margin:0;width:46px;height:46px;border-radius:12px}
-.svc .ico svg,.flag .ico svg{width:22px;height:22px}
-.svc li:nth-child(even) .ico,.svc-grid li:nth-child(even) .ico{color:var(--accent-2);border-color:rgba(139,124,255,.3);background:rgba(139,124,255,.08)}
-.svc h3{font-size:1.18rem}
-.svc-tag{font:500 .68rem/1.5 var(--mono)!important;letter-spacing:.12em;text-transform:uppercase;color:var(--accent-2)!important;margin-top:auto!important;padding-top:1rem}
-.more{display:inline-flex;gap:.3rem;margin-top:.9rem;color:var(--accent);font-weight:600;font-size:.95rem;text-decoration:none}
-.more span[aria-hidden]{transition:transform .25s var(--ease)}
-.more:hover span[aria-hidden],.card:hover .more span[aria-hidden]{transform:translateX(4px)}
-.card:hover{box-shadow:0 22px 50px rgba(0,0,0,.5),0 0 0 1px rgba(79,227,240,.22),0 0 46px rgba(79,227,240,.08)}
-/* custom cursor: small dot + ring that follows the mouse (mouse and trackpad only) */
-.cur{position:fixed;left:0;top:0;z-index:999;pointer-events:none;border-radius:50%;opacity:0;transition:opacity .3s,width .25s var(--ease),height .25s var(--ease),margin .25s var(--ease),background .25s,border-color .25s}
-.cur-dot{width:6px;height:6px;margin:-3px 0 0 -3px;background:#F4F7FB}
-.cur-ring{width:38px;height:38px;margin:-19px 0 0 -19px;border:1px solid rgba(79,227,240,.55)}
-.cur-on .cur{opacity:1}
-.cur-ring.big{width:62px;height:62px;margin:-31px 0 0 -31px;background:rgba(79,227,240,.07);border-color:var(--accent)}
-.cur-ring.down{width:28px;height:28px;margin:-14px 0 0 -14px}
-@media (prefers-reduced-motion:no-preference){
-  .bl{animation:flow 1.6s linear infinite}
-  .wm{animation:wmDrift 22s ease-in-out infinite alternate}
-  .hcard{animation:rise .9s var(--ease) both,float 7s ease-in-out infinite}
-  .hc1{animation-delay:2s,3s}.hc2{animation-delay:2.2s,3.6s}.hc3{animation-delay:2.4s,4.2s}.hc4{animation-delay:2.6s,3.3s}
-  .hc-bar i{animation:bar 3.2s var(--ease) 2.6s infinite}
-  .hc-dots i{animation:blink 1.2s ease-in-out infinite}.hc-dots i:nth-child(2){animation-delay:.2s}.hc-dots i:nth-child(3){animation-delay:.4s}
-  .beams{animation:fadeIn 1.2s var(--ease) 1.2s both}
-  .sk-hero .l1,.sk-hero .l2,.sk-hero .l3,.sk-hero em,.sk-cards span{animation:build 6s var(--ease) infinite}
-  .sk-hero .l2{animation-delay:.2s}.sk-hero .l3{animation-delay:.4s}.sk-hero em{animation-delay:.6s}
-  .sk-cards span:nth-child(1){animation-delay:.8s}.sk-cards span:nth-child(2){animation-delay:1s}.sk-cards span:nth-child(3){animation-delay:1.2s}
-  .card:hover .ico{transform:translateY(-3px) rotate(-6deg)}
-}
-@keyframes flow{to{stroke-dashoffset:-24}}
-@keyframes wmDrift{from{transform:translate3d(-2%,0,0) rotate(-2deg)}to{transform:translate3d(2%,-2%,0) rotate(1deg)}}
-@keyframes bar{0%{width:12%}70%,100%{width:96%}}
-@keyframes build{0%,6%{opacity:0;transform:translateY(8px)}16%,86%{opacity:1;transform:none}100%{opacity:0}}
-@media (max-width:900px){.sec-head.split,.flag{grid-template-columns:1fr}}
-@media (max-width:820px){
-  .hcard{display:none}
-  .stage{width:min(600px,94vw);aspect-ratio:16/10}
-  .n37{width:100%}.orbits{width:112%}
-}
-
-/* 15 RESPONSIVE */
-@media (max-width:1060px){
+/* 18 RESPONSIVE */
+@media (max-width:1080px){
   .burger{display:block}
-  .site-header nav{position:absolute;top:72px;left:0;right:0}
-  .links{flex-direction:column;gap:0;background:var(--deep);max-height:0;overflow:hidden;visibility:hidden;transition:max-height .4s var(--ease),visibility .4s}
-  .links.open{max-height:560px;visibility:visible;box-shadow:0 18px 28px rgba(0,0,0,.4)}
+  .site-header nav{position:absolute;top:74px;left:0;right:0}
+  .links{flex-direction:column;align-items:stretch;gap:0;background:var(--deep);max-height:0;overflow:hidden;visibility:hidden;transition:max-height .4s var(--ease),visibility .4s;border-bottom:1px solid var(--line)}
+  .links.open{max-height:600px;visibility:visible}
   .links a{display:block;padding:.95rem 4%}
   .links a::after{display:none}
-  .links a[aria-current=true]{background:rgba(255,255,255,.06);box-shadow:inset 4px 0 var(--accent)}
+  .nav-cta a{border:0;border-radius:0;color:var(--mint)}
+  .links a[aria-current=true]{background:rgba(255,255,255,.05);box-shadow:inset 3px 0 var(--mint)}
 }
-@media (max-width:900px){
-  .hero,.about,.contact,.panel{grid-template-columns:1fr}
-  .panel{gap:1.6rem}
-  .photo{width:min(240px,64%)}
-  #home{min-height:auto;padding-top:96px}
+@media (max-width:960px){
+  .crafts{flex-direction:column;min-height:0}
+  .craft:hover,.craft:focus-within{flex-grow:1}
+  .hero-grid,.about,.contact,.panel{grid-template-columns:1fr}
+  .panel{gap:1.4rem}
+}
+@media (max-width:700px){
+  .stage{aspect-ratio:4/3}
+  .n37{width:100%}
+  .n37 .t{font-size:380px}
+  .crafts-nav{grid-template-columns:1fr}
+  .crafts-nav a{border-right:0;border-bottom:1px solid var(--line);padding:1rem .4rem}
+  .crafts-nav small{display:none}
+  .aurora{filter:blur(50px)}
+  .facts div{grid-template-columns:1fr;gap:.1rem}
 }
 @media (max-width:480px){
   body{font-size:1rem}
-  .eyebrow{font-size:.62rem;letter-spacing:.1em;padding:.4rem .8rem}
   .btn{width:100%}
   summary{padding:1rem}
+  .logo-s{display:none}
 }
 
 </style>
@@ -692,18 +712,17 @@ h2 .dim{color:#7E8AA0}
 
 <header class="site-header" id="header">
   <div class="wrap nav">
-    <a class="logo" href="#home" aria-label="Nexora Studio 37, back to top"><span class="mono" aria-hidden="true">N</span>Nexora Studio <b>37</b></a>
+    <a class="logo" href="#home" aria-label="Nexora Studio 37, back to top"><span class="mark" aria-hidden="true"></span>Nexora<span class="logo-s">Studio 37</span></a>
     <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
     <nav aria-label="Main"><ul class="links" id="menu">
 <li><a href="#services">Services</a></li>
-<li><a href="#about">About</a></li>
-<li><a href="#why">Why Me</a></li>
+<li><a href="#about">Studio</a></li>
 <li><a href="#projects">Work</a></li>
-<li><a href="#pricing">Packages</a></li>
 <li><a href="#process">Process</a></li>
+<li><a href="#pricing">Packages</a></li>
 <li><a href="#faq">FAQ</a></li>
-<li><a href="#articles">Articles</a></li>
-<li><a href="#contact">Contact</a></li>
+<li><a href="#articles">Journal</a></li>
+<li class="nav-cta"><a href="#contact">Start a project</a></li>
     </ul></nav>
   </div>
   <div class="progress" id="progress" aria-hidden="true"></div>
@@ -713,92 +732,124 @@ h2 .dim{color:#7E8AA0}
 
 <!-- ============ HOME / HERO ============ -->
 <section id="home" aria-labelledby="hero-title">
-  <canvas id="net" aria-hidden="true"></canvas>
-  <div class="gridlines" aria-hidden="true"></div>
-  <div class="wm" aria-hidden="true">37</div>
+  <div class="aurora" aria-hidden="true"><i class="a1"></i><i class="a2"></i><i class="a3"></i></div>
+  <canvas id="stars" aria-hidden="true"></canvas>
   <div class="wrap hero">
-    <p class="eyebrow"><i aria-hidden="true"></i>Web design · Video editing · SEO studio</p>
-    <!-- The big animated 37. Pure SVG + CSS; the outline draws itself, then fills with a cyan-violet gradient -->
+    <p class="label hero-label">Web design, video editing and SEO studio</p>
+    <!-- The big 37: outline draws, aurora colours flow inside, a light sweep passes through, threads of light cross it -->
     <div class="stage" id="stage" aria-hidden="true">
-      <svg class="beams" viewBox="0 0 1000 480" preserveAspectRatio="xMidYMid slice" focusable="false">
+      <svg class="threads" viewBox="0 0 1200 520" preserveAspectRatio="xMidYMid slice" focusable="false">
         <defs>
-          <linearGradient id="bmA" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4FE3F0" stop-opacity="0"/><stop offset="1" stop-color="#4FE3F0"/></linearGradient>
-          <radialGradient id="pg"><stop offset="0" stop-color="#fff"/><stop offset=".4" stop-color="#4FE3F0"/><stop offset="1" stop-color="#4FE3F0" stop-opacity="0"/></radialGradient>
+          <linearGradient id="th1" x1="0" x2="1"><stop offset="0" stop-color="#6CF0C2" stop-opacity="0"/><stop offset=".5" stop-color="#6CF0C2"/><stop offset="1" stop-color="#5B8CFF" stop-opacity="0"/></linearGradient>
+          <linearGradient id="th2" x1="0" x2="1"><stop offset="0" stop-color="#5B8CFF" stop-opacity="0"/><stop offset=".5" stop-color="#5B8CFF"/><stop offset="1" stop-color="#FF8A5B" stop-opacity="0"/></linearGradient>
+          <radialGradient id="spark"><stop offset="0" stop-color="#fff"/><stop offset=".35" stop-color="#6CF0C2"/><stop offset="1" stop-color="#6CF0C2" stop-opacity="0"/></radialGradient>
         </defs>
-        <path id="b1" class="bl" d="M60 20 L500 240"/>
-        <path id="b2" class="bl v" d="M940 30 L500 240"/>
-        <path id="b3" class="bl v" d="M80 470 L500 240"/>
-        <path id="b4" class="bl" d="M930 460 L500 240"/>
-        <path id="b5" class="bl" d="M0 250 L500 240"/>
-        <path id="b6" class="bl v" d="M1000 230 L500 240"/>
-        <circle r="9" fill="url(#pg)"><animateMotion dur="3.2s" repeatCount="indefinite" keyPoints="0;1" keyTimes="0;1" calcMode="linear"><mpath href="#b1"/></animateMotion></circle>
-        <circle r="7" fill="url(#pg)"><animateMotion dur="3.8s" begin="1s" repeatCount="indefinite"><mpath href="#b2"/></animateMotion></circle>
-        <circle r="7" fill="url(#pg)"><animateMotion dur="4.2s" begin=".5s" repeatCount="indefinite"><mpath href="#b3"/></animateMotion></circle>
-        <circle r="9" fill="url(#pg)"><animateMotion dur="3.5s" begin="1.8s" repeatCount="indefinite"><mpath href="#b4"/></animateMotion></circle>
-        <circle r="6" fill="url(#pg)"><animateMotion dur="4.6s" begin="2.4s" repeatCount="indefinite"><mpath href="#b5"/></animateMotion></circle>
-        <circle r="6" fill="url(#pg)"><animateMotion dur="4s" begin="1.3s" repeatCount="indefinite"><mpath href="#b6"/></animateMotion></circle>
+        <path id="t1" class="th" stroke="url(#th1)" d="M-40 400 C 220 420, 380 140, 600 250 S 980 380, 1240 120"/>
+        <path id="t2" class="th b" stroke="url(#th2)" d="M-40 120 C 260 60, 420 330, 640 260 S 960 90, 1240 300"/>
+        <path id="t3" class="th c" stroke="url(#th1)" d="M-40 260 C 300 200, 460 300, 620 240 S 900 160, 1240 230"/>
+        <circle r="10" fill="url(#spark)"><animateMotion dur="5.5s" repeatCount="indefinite"><mpath href="#t1"/></animateMotion></circle>
+        <circle r="8" fill="url(#spark)"><animateMotion dur="7s" begin="1.5s" repeatCount="indefinite"><mpath href="#t2"/></animateMotion></circle>
+        <circle r="7" fill="url(#spark)"><animateMotion dur="6.2s" begin="3s" repeatCount="indefinite"><mpath href="#t3"/></animateMotion></circle>
       </svg>
-      <div class="orbits"><span></span><span></span></div>
-      <svg class="n37" viewBox="0 0 640 400" focusable="false">
+      <svg class="n37" viewBox="0 0 760 420" focusable="false">
         <defs>
-          <linearGradient id="g37" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0" stop-color="#4FE3F0"/><stop offset=".55" stop-color="#8B7CFF"/><stop offset="1" stop-color="#4FE3F0"/>
-            <animateTransform attributeName="gradientTransform" type="rotate" from="0 .5 .5" to="360 .5 .5" dur="10s" repeatCount="indefinite"/>
+          <linearGradient id="aur" x1="0" y1="0" x2=".6" y2=".2" spreadMethod="reflect">
+            <stop offset="0" stop-color="#6CF0C2"/><stop offset=".45" stop-color="#5B8CFF"/><stop offset=".8" stop-color="#FF8A5B"/><stop offset="1" stop-color="#6CF0C2"/>
+            <animateTransform attributeName="gradientTransform" type="translate" values="0 0;1 0;0 0" dur="9s" repeatCount="indefinite"/>
           </linearGradient>
-          <linearGradient id="g37f" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stop-color="#F4F7FB"/><stop offset=".55" stop-color="#9FEFF6"/><stop offset="1" stop-color="#8B7CFF" stop-opacity=".55"/>
-          </linearGradient>
-          <filter id="blur37" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="22"/></filter>
+          <linearGradient id="sw" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".75"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+          <clipPath id="clip37"><text x="50%" y="53%" text-anchor="middle" dominant-baseline="central" class="t">37</text></clipPath>
+          <filter id="soft" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="26"/></filter>
         </defs>
         <g class="n37g">
-          <text class="halo" x="50%" y="52%" text-anchor="middle" dominant-baseline="central">37</text>
-          <text class="f" x="50%" y="52%" text-anchor="middle" dominant-baseline="central">37</text>
-          <text class="s" x="50%" y="52%" text-anchor="middle" dominant-baseline="central">37</text>
+          <text class="t halo" x="50%" y="53%" text-anchor="middle" dominant-baseline="central">37</text>
+          <text class="t f" x="50%" y="53%" text-anchor="middle" dominant-baseline="central">37</text>
+          <g clip-path="url(#clip37)"><rect class="sweep" x="-260" y="0" width="200" height="420" fill="url(#sw)"/><g class="lines37"><rect y="120" width="760" height="1.5"/><rect y="210" width="760" height="1.5"/><rect y="300" width="760" height="1.5"/></g></g>
+          <text class="t s" x="50%" y="53%" text-anchor="middle" dominant-baseline="central">37</text>
         </g>
       </svg>
-      <div class="hcard hc1"><p class="hc-t"><span class="hc-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></span>Website</p><p class="hc-s">Mobile layout ready</p><span class="hc-bar"><i></i></span></div>
-      <div class="hcard hc2"><p class="hc-t"><span class="hc-i v"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3"/></svg></span>Video edit</p><p class="hc-s">Adding captions and music</p><span class="hc-dots"><i></i><i></i><i></i></span></div>
-      <div class="hcard hc3"><p class="hc-t"><span class="hc-i v"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></span>SEO</p><ul class="hc-l"><li>Titles and headings</li><li>Page speed</li><li>Google Business Profile</li></ul></div>
-      <div class="hcard hc4"><p class="hc-t"><span class="hc-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M19 15l.8 2.2 2.2.8-2.2.8L19 21l-.8-2.2-2.2-.8 2.2-.8z"/></svg></span>AI search</p><p class="hc-s">Answers structured for AEO and GEO</p></div>
     </div>
-    <h1 class="h1" id="hero-title"><span class="brandline">Nexora Studio 37</span>Websites and videos that win you <em>more customers.</em></h1>
-    <p class="hero-text">Nexora Studio 37 is the studio of Hamad, a freelance web designer, developer and video editor. We design and build fast, modern websites, edit scroll-stopping videos and set up the SEO so the right people find you, for small businesses and creators in the UK and worldwide.</p>
-    <div class="cta">
-      <a class="btn btn-gold" href="#contact">Get a Free Quote</a>
-      <a class="btn btn-ghost" href="#projects">See Our Work</a>
+    <div class="hero-grid">
+      <h1 class="h1" id="hero-title"><span class="brandline">Nexora Studio 37</span>Websites and videos that win you more customers.</h1>
+      <div class="hero-side">
+        <p class="hero-text">The studio of Hamad, a freelance web designer, developer and video editor. We build fast, modern websites, edit scroll-stopping videos and set up the SEO so the right people find you, for small businesses and creators in the UK and worldwide.</p>
+        <div class="cta">
+          <a class="btn btn-gold" href="#contact">Get a free quote <svg class="bi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <a class="btn btn-ghost" href="#projects">See our work</a>
+        </div>
+        <!-- TODO-HAMAD: only keep promises you can always keep -->
+        <p class="fine">Replies within 24 hours · Fixed quote before work starts · Revisions included</p>
+      </div>
     </div>
-    <!-- TODO-HAMAD: only keep promises you can always keep -->
-    <p class="fine">Replies within 24 hours · Fixed quote before work starts · Revisions included</p>
   </div>
-  <div class="marquee" aria-label="Services"><ul>
-<li>Website Design</li>
-<li>Web Development</li>
-<li>Landing Pages</li>
-<li>Video Editing</li>
-<li>Reels, Shorts &amp; TikTok</li>
-<li>YouTube Editing</li>
-<li>SEO</li>
-<li>Local SEO</li>
-<li>AEO &amp; GEO</li>
-<li>UK &amp; Worldwide</li>
-<li aria-hidden="true">Website Design</li>
-<li aria-hidden="true">Web Development</li>
-<li aria-hidden="true">Landing Pages</li>
-<li aria-hidden="true">Video Editing</li>
-<li aria-hidden="true">Reels, Shorts &amp; TikTok</li>
-<li aria-hidden="true">YouTube Editing</li>
-<li aria-hidden="true">SEO</li>
-<li aria-hidden="true">Local SEO</li>
-<li aria-hidden="true">AEO &amp; GEO</li>
-<li aria-hidden="true">UK &amp; Worldwide</li>
-  </ul></div>
+  <nav class="crafts-nav" aria-label="Jump to a service">
+    <a href="#craft-web"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg><span>Websites</span><small>Design and development</small></a>
+    <a href="#craft-video"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3"/></svg><span>Video</span><small>Reels, Shorts and YouTube</small></a>
+    <a href="#craft-search"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><span>Search</span><small>SEO, local SEO, AEO and GEO</small></a>
+  </nav>
+</section>
+
+<!-- ============ STUDIO STATEMENT (words light up as you scroll) ============ -->
+<section id="intro" class="statement" aria-label="About the studio in one sentence">
+  <div class="wrap">
+    <p class="big" id="statement">Nexora Studio 37 is a small, focused studio for websites, video and search. We help small businesses and creators look professional online, get found, and turn visitors into customers, with honest advice and work delivered when we say it will be.</p>
+  </div>
+</section>
+
+<!-- ============ SERVICES ============ -->
+<section id="services" aria-labelledby="services-title">
+  <div class="wrap">
+    <div class="sec-head"><p class="label">Services</p><h2 id="services-title">Three crafts. One studio.</h2><p class="lead">Websites, video and search, planned together so your brand looks and sounds the same everywhere. Not sure what you need? <a class="link" href="#contact">Send a message</a> and we will suggest the best first step.</p></div>
+    <div class="crafts">
+      <article class="craft" id="craft-web">
+        <div class="craft-vis" aria-hidden="true"><div class="bw"><div class="bw-bar"><i></i><i></i><i></i><span>yourbusiness.co.uk</span></div><div class="bw-body"><div class="sk sk-nav"><b></b><span></span><span></span><span></span></div><div class="sk sk-hero"><span class="l1"></span><span class="l2"></span><span class="l3"></span><em></em></div><div class="sk sk-cards"><span></span><span></span><span></span></div></div></div></div>
+        <div class="craft-body">
+          <h3>Websites</h3>
+          <p>Fast, modern websites that make visitors trust you and get in touch.</p>
+          <ul class="craft-list">
+<li><b>Website design</b><span>Modern, clean designs that match your brand.</span></li>
+<li><b>Website development</b><span>Mobile-friendly sites built with clean code, easy to update.</span></li>
+<li><b>Landing pages</b><span>Focused pages that turn visitors into enquiries.</span></li>
+<li><b>Website redesign</b><span>A fresh look without losing what already works.</span></li>
+          </ul>
+          <a class="more" href="#contact">Get a quote<span class="sr-only"> for websites</span> <svg class="bi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
+      </article>
+      <article class="craft" id="craft-video">
+        <div class="craft-vis" aria-hidden="true"><div class="vid"><div class="vid-frame"><span class="vid-cap">Captions on</span><span class="vid-play"></span></div><div class="tl"><div class="tr"><i style="--w:28%"></i><i style="--w:18%"></i><i style="--w:34%"></i></div><div class="tr t2"><i style="--w:44%"></i><i style="--w:30%"></i></div><div class="tr t3"><i style="--w:70%"></i></div><span class="ph"></span></div></div></div>
+        <div class="craft-body">
+          <h3>Video</h3>
+          <p>Edits that keep people watching, from quick Reels to long YouTube videos.</p>
+          <ul class="craft-list">
+<li><b>Video editing</b><span>Cuts, colour, captions, music and sound.</span></li>
+<li><b>Reels, Shorts and TikTok</b><span>Vertical videos with strong hooks and captions.</span></li>
+<li><b>YouTube video editing</b><span>Good pacing, b-roll, titles and graphics.</span></li>
+          </ul>
+          <a class="more" href="#contact">Get a quote<span class="sr-only"> for video</span> <svg class="bi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
+      </article>
+      <article class="craft" id="craft-search">
+        <div class="craft-vis" aria-hidden="true"><div class="srch"><div class="sbar"><svg class="" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><span class="typed">web designer near me</span></div><div class="res"><div class="r on"><b>Your business</b><span></span><span class="s"></span></div><div class="r"><b></b><span></span></div><div class="r"><b></b><span></span></div></div></div></div>
+        <div class="craft-body">
+          <h3>Search</h3>
+          <p>Help the right people find you on Google, on maps and in AI search.</p>
+          <ul class="craft-list">
+<li><b>SEO setup and audit</b><span>Titles, headings, speed and a clear fix list.</span></li>
+<li><b>Local SEO</b><span>Google Business Profile and local pages.</span></li>
+<li><b>AEO and GEO</b><span>Content that answer engines and AI tools understand.</span></li>
+          </ul>
+          <a class="more" href="#contact">Get a quote<span class="sr-only"> for search</span> <svg class="bi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
+      </article>
+    </div>
+  </div>
 </section>
 
 <!-- ============ ABOUT ============ -->
 <section id="about" aria-labelledby="about-title">
   <div class="wrap about">
     <div>
-      <div class="sec-head"><h2 id="about-title">About the studio</h2><p class="lead">Nexora Studio 37: one studio for your website, your videos and your SEO, run by Hamad.</p></div>
+      <div class="sec-head"><p class="label">About</p><h2 id="about-title">About the studio</h2><p class="lead">Nexora Studio 37: one studio for your website, your videos and your SEO, run by Hamad.</p></div>
       <div data-stagger>
         <!-- AEO/GEO: a short, direct answer that search and AI tools can quote -->
         <div class="answer"><h3>What is Nexora Studio 37?</h3><p>Nexora Studio 37 is a web design, development and video editing studio founded by Hamad, a freelance website designer, developer and video editor from Pakistan. Hamad builds modern, mobile-friendly websites, edits videos for brands and creators, and sets up SEO so businesses get found on Google and in AI search, working with clients in the UK and worldwide, directly or through Upwork.</p></div>
@@ -831,64 +882,11 @@ h2 .dim{color:#7E8AA0}
   </div>
 </section>
 
-<!-- ============ BEFORE / AFTER ============ -->
-<section id="problems" aria-labelledby="problems-title">
-  <div class="wrap">
-    <div class="sec-head split"><h2 id="problems-title">Your business deserves <span class="dim">more than a slow website.</span></h2><p class="lead">Most small businesses lose customers to an old website, unseen videos or poor search visibility. Nexora Studio 37 fixes all three, so your online presence works while you focus on your customers.</p></div>
-    <ul class="grid ba-grid" data-stagger>
-<li class="card ba"><p class="ba-k"><span>Before</span><span class="on">After</span></p><h3>Your website looks out of date</h3><p>A modern design that makes visitors trust you within seconds.</p></li>
-<li class="card ba"><p class="ba-k"><span>Before</span><span class="on">After</span></p><h3>Visitors leave on their phones</h3><p>Mobile-first pages that load fast and are easy to use with one thumb.</p></li>
-<li class="card ba"><p class="ba-k"><span>Before</span><span class="on">After</span></p><h3>Nobody finds you on Google</h3><p>SEO foundations and local SEO so the right people find you.</p></li>
-<li class="card ba"><p class="ba-k"><span>Before</span><span class="on">After</span></p><h3>Raw footage sits unused</h3><p>Clean edits with captions, music and strong hooks, ready to post.</p></li>
-<li class="card ba"><p class="ba-k"><span>Before</span><span class="on">After</span></p><h3>Social posts get little attention</h3><p>Reels, Shorts and TikToks built to stop the scroll.</p></li>
-<li class="card ba"><p class="ba-k"><span>Before</span><span class="on">After</span></p><h3>AI search never mentions you</h3><p>Clear, structured content that answer engines and AI tools can understand.</p></li>
-    </ul>
-  </div>
-</section>
-
-<!-- ============ SERVICES ============ -->
-<section id="services" aria-labelledby="services-title">
-  <div class="wrap">
-    <div class="sec-head split"><h2 id="services-title">Three skills. <span class="dim">One studio behind your brand.</span></h2><p class="lead">Websites, video and SEO from one place. Not sure what you need? <a class="link" href="#contact">Send a message</a> and we will suggest the best first step.</p></div>
-    <article class="card flag" data-stagger>
-      <div class="flag-txt">
-        <p class="flag-k"><span class="badge">Flagship</span><span class="no">01</span></p>
-        <h3>Website Design and Development</h3>
-        <p>Modern, clean designs that match your brand, built with fast, clean code. Every site is mobile-first, ready for Google and easy for you to update.</p>
-        <ul class="tick"><li>Custom design that makes visitors trust you</li><li>Fast, mobile-friendly pages</li><li>SEO-ready structure from day one</li><li>Contact forms, WhatsApp and maps</li></ul>
-        <a class="btn btn-gold" href="#contact">Plan my website <span aria-hidden="true">→</span></a>
-      </div>
-      <div class="flag-vis" aria-hidden="true">
-        <div class="bw">
-          <div class="bw-bar"><i></i><i></i><i></i><span>yourbusiness.co.uk</span></div>
-          <div class="bw-body">
-            <div class="sk sk-nav"><b></b><span></span><span></span><span></span></div>
-            <div class="sk sk-hero"><span class="l1"></span><span class="l2"></span><span class="l3"></span><em></em></div>
-            <div class="sk sk-cards"><span></span><span></span><span></span></div>
-          </div>
-        </div>
-        <div class="bw-chips"><span>Mobile-first</span><span>Fast loading</span><span>SEO-ready</span></div>
-        <p class="vis-note">Illustration</p>
-      </div>
-    </article>
-    <ul class="grid svc-grid" data-stagger>
-<li><article class="card svc"><div class="svc-top"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2"/></svg></span><span class="no">02</span></div><h3>Landing Pages</h3><p>Focused pages built to turn visitors into enquiries, bookings or sales.</p><p class="svc-tag">Websites · Conversion</p><a class="more" href="#contact">Plan a landing page<span class="sr-only"> (Landing Pages)</span> <span aria-hidden="true">›</span></a></article></li>
-<li><article class="card svc"><div class="svc-top"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.34-5.66"/><path d="M20 4v5h-5"/></svg></span><span class="no">03</span></div><h3>Website Redesign</h3><p>Give an old or slow website a fresh, modern look without losing what already works.</p><p class="svc-tag">Websites · Refresh</p><a class="more" href="#contact">Refresh my website<span class="sr-only"> (Website Redesign)</span> <span aria-hidden="true">›</span></a></article></li>
-<li><article class="card svc"><div class="svc-top"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3"/></svg></span><span class="no">04</span></div><h3>Video Editing</h3><p>Clean, engaging edits with cuts, colour, captions, music and sound that keep people watching.</p><p class="svc-tag">Video · Brands and creators</p><a class="more" href="#contact">Edit my video<span class="sr-only"> (Video Editing)</span> <span aria-hidden="true">›</span></a></article></li>
-<li><article class="card svc"><div class="svc-top"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 9.5l3.5 2.5-3.5 2.5z"/></svg></span><span class="no">05</span></div><h3>Reels, Shorts and TikTok</h3><p>Short vertical videos with captions and strong hooks, made for Instagram, YouTube Shorts and TikTok.</p><p class="svc-tag">Video · Short form</p><a class="more" href="#contact">Make my Reels<span class="sr-only"> (Reels, Shorts and TikTok)</span> <span aria-hidden="true">›</span></a></article></li>
-<li><article class="card svc"><div class="svc-top"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="4"/><path d="M10 9l5 3-5 3z"/></svg></span><span class="no">06</span></div><h3>YouTube Video Editing</h3><p>Long-form edits with good pacing, b-roll, titles and graphics that hold attention to the end.</p><p class="svc-tag">Video · Long form</p><a class="more" href="#contact">Edit my YouTube video<span class="sr-only"> (YouTube Video Editing)</span> <span aria-hidden="true">›</span></a></article></li>
-<li><article class="card svc"><div class="svc-top"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></span><span class="no">07</span></div><h3>SEO Setup and Audit</h3><p>Titles, headings, speed and structure set up properly, plus a clear fix list, so Google understands your site.</p><p class="svc-tag">SEO · Technical and on-page</p><a class="more" href="#contact">Audit my website<span class="sr-only"> (SEO Setup and Audit)</span> <span aria-hidden="true">›</span></a></article></li>
-<li><article class="card svc"><div class="svc-top"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg></span><span class="no">08</span></div><h3>Local SEO</h3><p>Help local businesses appear in nearby searches with Google Business Profile and local pages.</p><p class="svc-tag">SEO · Near me searches</p><a class="more" href="#contact">Grow my local reach<span class="sr-only"> (Local SEO)</span> <span aria-hidden="true">›</span></a></article></li>
-<li><article class="card svc"><div class="svc-top"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M19 15l.8 2.2 2.2.8-2.2.8L19 21l-.8-2.2-2.2-.8 2.2-.8z"/></svg></span><span class="no">09</span></div><h3>AEO and GEO</h3><p>Content structured so answer engines and AI search tools can understand and recommend your business.</p><p class="svc-tag">SEO · AI search</p><a class="more" href="#contact">Get found in AI search<span class="sr-only"> (AEO and GEO)</span> <span aria-hidden="true">›</span></a></article></li>
-    </ul>
-  </div>
-</section>
-
 <!-- ============ WHY WORK WITH ME ============ -->
 <!-- TODO-HAMAD: keep only the promises you can always keep -->
 <section id="why" aria-labelledby="why-title">
   <div class="wrap">
-    <div class="sec-head"><h2 id="why-title">Why clients choose Nexora Studio 37</h2><p class="lead">What you can expect on every project.</p></div>
+    <div class="sec-head"><p class="label">Why Nexora</p><h2 id="why-title">Why clients choose Nexora Studio 37</h2><p class="lead">What you can expect on every project.</p></div>
     <ul class="grid sm" data-stagger>
 <li class="card"><h3>Fast replies</h3><p>I usually reply within 24 hours, so your project never feels stuck.</p></li>
 <li class="card"><h3>A clear quote first</h3><p>You know the price, the timeline and exactly what you get before any work starts.</p></li>
@@ -905,7 +903,7 @@ h2 .dim{color:#7E8AA0}
 <!-- ============ AEO AND GEO ============ -->
 <section id="aeo-geo" aria-labelledby="aeo-title">
   <div class="wrap">
-    <div class="sec-head"><h2 id="aeo-title">AEO and GEO: SEO for answer engines and AI search</h2><p class="lead">People now get answers from search engines, voice assistants and AI-powered tools. Clear, well-structured content helps all of them understand your website.</p></div>
+    <div class="sec-head"><p class="label">Search is changing</p><h2 id="aeo-title">AEO and GEO: SEO for answer engines and AI search</h2><p class="lead">People now get answers from search engines, voice assistants and AI-powered tools. Clear, well-structured content helps all of them understand your website.</p></div>
     <div class="tabs" role="tablist" aria-label="AEO or GEO" id="aeoTabs">
       <button role="tab" id="tab-aeo" aria-controls="p-aeo">AEO</button>
       <button role="tab" id="tab-geo" aria-controls="p-geo">GEO</button>
@@ -933,7 +931,8 @@ h2 .dim{color:#7E8AA0}
 <!-- ============ PROCESS ============ -->
 <section id="process" aria-labelledby="process-title">
   <div class="wrap">
-    <div class="sec-head"><h2 id="process-title">How we work together</h2><p class="lead">Six simple steps from your first message to final delivery.</p></div>
+    <div class="sec-head"><p class="label">Process</p><h2 id="process-title">How we work together</h2><p class="lead">Six simple steps from your first message to final delivery.</p></div>
+    <div class="track" aria-hidden="true"><span id="trackFill"></span></div>
     <ol class="steps" data-stagger>
 <li class="card"><div class="num" aria-hidden="true">1</div><h3><span class="sr-only">Step 1: </span>Free consultation</h3><p>Tell me about your business, your goals and your deadline, by message or a short call.</p></li>
 <li class="card"><div class="num" aria-hidden="true">2</div><h3><span class="sr-only">Step 2: </span>Clear quote</h3><p>You get a fixed price, a timeline and a list of exactly what is included.</p></li>
@@ -949,7 +948,7 @@ h2 .dim{color:#7E8AA0}
 <!-- TODO-HAMAD: MOST IMPORTANT. Replace these sample cards with your real websites and videos (links, screenshots, short results). Real work is what convinces clients. Never invent clients or numbers. -->
 <section id="projects" aria-labelledby="projects-title">
   <div class="wrap">
-    <div class="sec-head"><h2 id="projects-title">Our work</h2><p class="lead">Sample projects that show the kind of work I deliver. Links to live client work are being added.</p></div>
+    <div class="sec-head"><p class="label">Work</p><h2 id="projects-title">Our work</h2><p class="lead">Sample projects that show the kind of work I deliver. Links to live client work are being added.</p></div>
     <ul class="grid" data-stagger>
 <li><article class="card case"><div class="cover" aria-hidden="true"><span class="badge">Sample project</span></div><span class="badge">Website design</span><h3 style="margin-top:.8rem">Demo: Restaurant website</h3><dl><div><dt>The brief</dt><dd>A local restaurant needs a modern website that shows the menu and takes bookings on mobile.</dd></div><div><dt>What I would deliver</dt><dd>A one-page responsive design with menu, photos, booking button, WhatsApp contact and basic SEO.</dd></div><div><dt>Result</dt><dd>A link to the live work and real results will be added here.</dd></div></dl></article></li>
 <li><article class="card case"><div class="cover" aria-hidden="true"><span class="badge">Sample project</span></div><span class="badge">Video editing</span><h3 style="margin-top:.8rem">Demo: YouTube video edit</h3><dl><div><dt>The brief</dt><dd>A creator has raw footage but needs a tight, engaging video that keeps viewers watching.</dd></div><div><dt>What I would deliver</dt><dd>Clean cuts, captions, music, sound clean-up, colour correction and a short vertical version for Shorts.</dd></div><div><dt>Result</dt><dd>A link to the live work and real results will be added here.</dd></div></dl></article></li>
@@ -962,7 +961,7 @@ h2 .dim{color:#7E8AA0}
 <!-- TODO-HAMAD (GUESS): edit this list to match the tools you really use -->
 <section id="tools" aria-labelledby="tools-title">
   <div class="wrap">
-    <div class="sec-head"><h2 id="tools-title">Tools I use</h2><p class="lead">Professional tools for design, development, video and SEO.</p></div>
+    <div class="sec-head"><p class="label">Toolkit</p><h2 id="tools-title">Tools I use</h2><p class="lead">Professional tools for design, development, video and SEO.</p></div>
     <ul class="grid sm" data-stagger>
 <li><article class="card"><div class="ico" aria-hidden="true">Fg</div><h3>Figma</h3><p>Website layouts and designs, shared with you for approval.</p></article></li>
 <li><article class="card"><div class="ico" aria-hidden="true">WP</div><h3>WordPress</h3><p>Easy-to-update websites you can manage yourself.</p></article></li>
@@ -979,7 +978,7 @@ h2 .dim{color:#7E8AA0}
 <!-- ============ PACKAGES ============ -->
 <section id="pricing" aria-labelledby="pricing-title">
   <div class="wrap">
-    <div class="sec-head"><h2 id="pricing-title">Packages</h2><p class="lead">Every project is different, so you get a fixed quote before work starts. These packages are a good starting point.</p></div>
+    <div class="sec-head"><p class="label">Packages</p><h2 id="pricing-title">Packages</h2><p class="lead">Every project is different, so you get a fixed quote before work starts. These packages are a good starting point.</p></div>
     <ul class="grid" data-stagger>
 <li><article class="card plan"><h3>Starter Website</h3><p>A clean one-page website, perfect for a new business or personal brand.</p><p class="price">Custom quote<!-- TODO-HAMAD: add a starting price, e.g. From £150 --></p><ul class="tick"><li>One-page responsive design</li><li>Contact form and WhatsApp button</li><li>Basic SEO setup</li><li>Mobile and speed checks</li></ul><a class="btn btn-ghost" href="#contact">Get a quote</a></article></li>
 <li><article class="card plan featured"><span class="badge tag">Recommended</span><h3>Business Website</h3><p>A multi-page website that builds trust and brings in enquiries.</p><p class="price">Custom quote<!-- TODO-HAMAD: add a starting price, e.g. From £150 --></p><ul class="tick"><li>Up to 5 pages, custom design</li><li>On-page SEO and Google setup</li><li>Contact forms and maps</li><li>Training to update it yourself</li></ul><a class="btn btn-gold" href="#contact">Get a quote</a></article></li>
@@ -992,7 +991,7 @@ h2 .dim{color:#7E8AA0}
 <!-- ============ FAQ ============ -->
 <section id="faq" aria-labelledby="faq-title">
   <div class="wrap">
-    <div class="sec-head"><h2 id="faq-title">Frequently asked questions</h2><p class="lead">Straight answers to what clients usually ask before we start.</p></div>
+    <div class="sec-head"><p class="label">FAQ</p><h2 id="faq-title">Frequently asked questions</h2><p class="lead">Straight answers to what clients usually ask before we start.</p></div>
     <div class="faq" data-stagger>
 <details><summary>What services do you offer?</summary><p>I design and build websites, edit videos and handle SEO. That includes business websites, landing pages, website redesigns, Reels, Shorts and TikTok edits, YouTube video editing, local SEO, and AEO and GEO for AI search.</p></details>
 <details><summary>How much does a website cost?</summary><p>It depends on the number of pages and features you need. You always get a clear, fixed quote before any work starts, with no hidden costs. Send me a short message about your project for a free quote.</p></details>
@@ -1010,7 +1009,7 @@ h2 .dim{color:#7E8AA0}
 <!-- ============ ARTICLES ============ -->
 <section id="articles" aria-labelledby="articles-title">
   <div class="wrap">
-    <div class="sec-head"><h2 id="articles-title">Articles</h2><p class="lead">Practical, plain-English guides on websites, video editing, SEO and AI search for small businesses.</p></div>
+    <div class="sec-head"><p class="label">Journal</p><h2 id="articles-title">Articles</h2><p class="lead">Practical, plain-English guides on websites, video editing, SEO and AI search for small businesses.</p></div>
     <ul class="grid sm" data-stagger>
 <li><a class="card post" href="articles/small-business-website-checklist.html" style="display:block;text-decoration:none;height:100%"><span class="badge">Websites</span><h3>What Every Small Business Website Needs: A Simple Checklist</h3><p>A plain-English checklist of what a small business website needs to win trust and enquiries: clear message, mobile design, speed, contact options and basic SEO.</p><p class="link" style="margin-top:.9rem">Read article →</p></a></li>
 <li><a class="card post" href="articles/short-video-editing-tips.html" style="display:block;text-decoration:none;height:100%"><span class="badge">Video editing</span><h3>Reels, Shorts and TikTok: How to Edit Short Videos People Actually Watch</h3><p>Practical editing tips for Instagram Reels, YouTube Shorts and TikTok: strong hooks, tight cuts, captions, sound and clear endings for small businesses and creators.</p><p class="link" style="margin-top:.9rem">Read article →</p></a></li>
@@ -1023,10 +1022,9 @@ h2 .dim{color:#7E8AA0}
 
 <!-- ============ CONTACT ============ -->
 <section id="contact" aria-labelledby="contact-title">
-  <div class="wm wm-c" aria-hidden="true">37</div>
   <div class="wrap contact">
     <div>
-      <div class="sec-head" style="margin-bottom:0"><h2 id="contact-title">Let’s work together</h2><p class="lead">Tell me what you need and I will reply with ideas and a free quote, usually within 24 hours. A short message is plenty to start.</p></div>
+      <div class="sec-head" style="margin-bottom:0"><p class="label">Start a project</p><h2 id="contact-title">Let’s build something people remember.</h2><p class="lead">Tell me what you need and I will reply with ideas and a free quote, usually within 24 hours. A short message is plenty to start.</p></div>
       <!-- TODO-HAMAD: WhatsApp (wa.me link with digits only, e.g. https://wa.me/923001234567), Upwork and LinkedIn links -->
       <ul class="info" data-stagger>
         <li><span class="ico" aria-hidden="true">@</span><span><a href="mailto:hk2212310@gmail.com">hk2212310@gmail.com</a><small>Email</small></span></li>
@@ -1062,37 +1060,43 @@ h2 .dim{color:#7E8AA0}
 
 <footer class="site-footer">
   <div class="wrap foot">
-    <p class="logo"><span class="mono" aria-hidden="true">N</span>Nexora Studio <b>37</b></p>
-    <nav class="foot-nav" aria-label="Footer">
+    <div class="foot-top">
+      <p class="logo"><span class="mark" aria-hidden="true"></span>Nexora<span class="logo-s">Studio 37</span></p>
+      <nav class="foot-nav" aria-label="Footer">
 <a href="#services">Services</a>
-<a href="#about">About</a>
-<a href="#why">Why Me</a>
+<a href="#about">Studio</a>
+<a href="#why">Why Nexora</a>
 <a href="#projects">Work</a>
-<a href="#pricing">Packages</a>
 <a href="#process">Process</a>
-<a href="#tools">Tools</a>
+<a href="#tools">Toolkit</a>
+<a href="#pricing">Packages</a>
 <a href="#faq">FAQ</a>
-<a href="articles/">Articles</a>
+<a href="articles/">Journal</a>
 <a href="#contact">Contact</a>
-    </nav>
-    <!-- TODO-HAMAD: real social links -->
-    <ul class="social" aria-label="Social media">
-      <li><a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn (opens in a new tab)">in</a></li>
-      <li><a href="https://www.upwork.com/" target="_blank" rel="noopener noreferrer" aria-label="Upwork (opens in a new tab)">Up</a></li>
-      <li><a href="https://github.com/anserk363-commits" target="_blank" rel="noopener noreferrer" aria-label="GitHub (opens in a new tab)">Gh</a></li>
-    </ul>
+      </nav>
+      <!-- TODO-HAMAD: real social links -->
+      <ul class="social" aria-label="Social media">
+        <li><a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn (opens in a new tab)">in</a></li>
+        <li><a href="https://www.upwork.com/" target="_blank" rel="noopener noreferrer" aria-label="Upwork (opens in a new tab)">Up</a></li>
+        <li><a href="https://github.com/anserk363-commits" target="_blank" rel="noopener noreferrer" aria-label="GitHub (opens in a new tab)">Gh</a></li>
+      </ul>
+    </div>
+    <p class="wordmark" aria-hidden="true">Nexora 37</p>
+    <div class="foot-bot">
     <p class="legal">© <span id="yr">2026</span> Nexora Studio 37, founded by Hamad. Website design, development, video editing and SEO for clients in the UK and worldwide.</p>
     <p class="updated">Last updated: <time datetime="2026-12-05">5 December 2026</time></p>
+    </div>
   </div>
 </footer>
 
 <button class="totop" id="totop" aria-label="Back to top" hidden>↑</button>
 <script>
 /* =====================================================
-   MAIN.JS – behaviour only. All text lives in index.html
+   MAIN.JS – behaviour only. All text lives in the HTML above
    (static HTML is best for SEO: search engines read it directly).
-   Sections: 1 helpers  2 hero (37)  3 menu  4 scroll  5 tabs
-   6 scroll reveals  7 contact form (email / WhatsApp)
+   1 helpers  2 hero (stars, tilt)  3 statement words  4 menu
+   5 scroll (header, progress, process line)  6 tabs  7 reveals
+   8 card glow  9 cursor  10 contact form
    ===================================================== */
 (function () {
   'use strict';
@@ -1101,97 +1105,60 @@ h2 .dim{color:#7E8AA0}
   const $  = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
   const root = document.documentElement;
-  // Respect the visitor's "reduce motion" setting (false if the browser can't tell us)
   const reduceMotion = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+  const finePointer = !!(window.matchMedia && matchMedia('(hover: hover) and (pointer: fine)').matches);
+  $('#yr').textContent = new Date().getFullYear();
+  if (reduceMotion) $$('svg').forEach(el => el.pauseAnimations && el.pauseAnimations());
 
-  /* 2 HERO: constellation background and a gentle 3D tilt on the 37 */
+  /* 2 HERO: soft twinkling stars, and the 37 tilts gently towards the mouse */
   (function hero() {
-    const cv = $('#net'), stage = $('#stage'), svg = $('.n37');
-    if (reduceMotion) $$('svg').forEach(el => el.pauseAnimations && el.pauseAnimations());
-    if (!cv || !cv.getContext) return;
-    const ctx = cv.getContext('2d');
-    let w, h, dpr, pts = [], run = true;
-    function size() {
-      dpr = Math.min(window.devicePixelRatio || 1, 2);
-      w = cv.clientWidth; h = cv.clientHeight;
-      cv.width = w * dpr; cv.height = h * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      const n = Math.round(Math.min(w < 700 ? 34 : 70, w * h / 22000));
-      pts = Array.from({ length: n }, () => ({ x: Math.random() * w, y: Math.random() * h, vx: (Math.random() - .5) * .25, vy: (Math.random() - .5) * .25, r: Math.random() * 1.6 + .6 }));
-    }
-    const comets = []; let last = 0;
-    function comet(t) {
-      // a streak starts near an edge and flies towards the 37 in the centre
-      if (t - last > 900 && comets.length < 4) {
-        last = t; const a = Math.random() * 6.283, cx = w / 2, cy = h * .36, R = Math.max(w, h) * .62;
-        comets.push({ x: cx + Math.cos(a) * R, y: cy + Math.sin(a) * R * .7, tx: cx, ty: cy, p: 0, s: .006 + Math.random() * .006, c: Math.random() < .5 ? '79,227,240' : '139,124,255' });
-      }
-      for (let i = comets.length - 1; i >= 0; i--) {
-        const k = comets[i]; k.p += k.s;
-        const e = k.p * k.p, x = k.x + (k.tx - k.x) * e, y = k.y + (k.ty - k.y) * e;
-        const bx = k.x + (k.tx - k.x) * Math.max(0, e - .12), by = k.y + (k.ty - k.y) * Math.max(0, e - .12);
-        const g = ctx.createLinearGradient(bx, by, x, y), fade = k.p > .8 ? (1 - k.p) / .2 : 1;
-        g.addColorStop(0, 'rgba(' + k.c + ',0)'); g.addColorStop(1, 'rgba(' + k.c + ',' + (.85 * fade).toFixed(2) + ')');
-        ctx.strokeStyle = g; ctx.lineWidth = 1.6; ctx.beginPath(); ctx.moveTo(bx, by); ctx.lineTo(x, y); ctx.stroke();
-        if (k.p >= 1) comets.splice(i, 1);
-      }
-    }
-    function draw(t) {
-      ctx.clearRect(0, 0, w, h);
-      if (!reduceMotion) comet(t || 0);
-      for (let i = 0; i < pts.length; i++) {
-        const p = pts[i];
-        if (!reduceMotion) { p.x += p.vx; p.y += p.vy; if (p.x < 0 || p.x > w) p.vx *= -1; if (p.y < 0 || p.y > h) p.vy *= -1; }
-        for (let j = i + 1; j < pts.length; j++) {
-          const q = pts[j], dx = p.x - q.x, dy = p.y - q.y, d = dx * dx + dy * dy;
-          if (d < 140 * 140) { ctx.strokeStyle = 'rgba(79,227,240,' + (0.16 * (1 - Math.sqrt(d) / 140)).toFixed(3) + ')'; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(q.x, q.y); ctx.stroke(); }
+    const cv = $('#stars'), svg = $('.n37');
+    if (cv && cv.getContext) {
+      const ctx = cv.getContext('2d');
+      let w = 0, h = 0, stars = [], run = true, seen = true;
+      const size = () => {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        w = cv.clientWidth; h = cv.clientHeight;
+        cv.width = w * dpr; cv.height = h * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        const n = Math.round(Math.min(w < 700 ? 50 : 110, w * h / 12000));
+        stars = Array.from({ length: n }, () => ({ x: Math.random() * w, y: Math.random() * h, r: Math.random() * 1.2 + .3, p: Math.random() * 6.28, s: .006 + Math.random() * .014, v: Math.random() * .12 + .02, c: Math.random() < .2 ? '108,240,194' : Math.random() < .3 ? '91,140,255' : '236,239,246' }));
+      };
+      const draw = () => {
+        ctx.clearRect(0, 0, w, h);
+        for (const st of stars) {
+          if (!reduceMotion) { st.p += st.s; st.y -= st.v; if (st.y < -4) { st.y = h + 4; st.x = Math.random() * w; } }
+          const a = .25 + .55 * (0.5 + 0.5 * Math.sin(st.p));
+          ctx.fillStyle = 'rgba(' + st.c + ',' + a.toFixed(2) + ')';
+          ctx.beginPath(); ctx.arc(st.x, st.y, st.r, 0, 6.283); ctx.fill();
         }
-        ctx.fillStyle = i % 5 ? 'rgba(79,227,240,.55)' : 'rgba(139,124,255,.8)';
-        ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 6.283); ctx.fill();
-      }
-      if (run && !reduceMotion) requestAnimationFrame(draw);
+        if (run && !reduceMotion) requestAnimationFrame(draw);
+      };
+      const sync = () => { const was = run; run = seen && !document.hidden; if (run && !was) requestAnimationFrame(draw); };
+      size(); draw();
+      addEventListener('resize', () => { size(); if (reduceMotion) draw(); });
+      // stop drawing when the hero is off screen or the tab is hidden (saves battery)
+      if ('IntersectionObserver' in window && !reduceMotion) { const heroIO = new IntersectionObserver(e => { seen = e[0].isIntersecting; sync(); }); heroIO.observe(cv); }
+      document.addEventListener('visibilitychange', sync);
     }
-    size(); draw();
-    addEventListener('resize', () => { size(); if (reduceMotion) draw(); });
-    // pause the animation when the hero is off screen (saves battery)
-    let seen = true;
-    const sync = () => { const was = run; run = seen && !document.hidden; if (run && !was) requestAnimationFrame(draw); };
-    if ('IntersectionObserver' in window && !reduceMotion) new IntersectionObserver(e => { seen = e[0].isIntersecting; sync(); }).observe(cv);
-    document.addEventListener('visibilitychange', sync);   // stop drawing in background tabs (saves battery)
-    if (stage && !reduceMotion && matchMedia('(hover: hover)').matches) {
+    if (svg && !reduceMotion && finePointer) {
       $('#home').addEventListener('pointermove', e => {
         const x = e.clientX / innerWidth - .5, y = e.clientY / innerHeight - .5;
-        svg.style.setProperty('--ry', (x * 14).toFixed(2) + 'deg');
-        svg.style.setProperty('--rx', (-y * 10).toFixed(2) + 'deg');
+        svg.style.setProperty('--ry', (x * 12).toFixed(2) + 'deg');
+        svg.style.setProperty('--rx', (-y * 8).toFixed(2) + 'deg');
       }, { passive: true });
     }
   })();
 
-  /* 2c CURSOR: a dot and a ring follow the mouse; the ring grows over links and buttons */
-  (function cursor() {
-    if (reduceMotion || !matchMedia('(hover: hover) and (pointer: fine)').matches) return;
-    const dot = $('.cur-dot'), ring = $('.cur-ring');
-    if (!dot || !ring) return;
-    let mx = -100, my = -100, rx = -100, ry = -100, live = false;
-    addEventListener('pointermove', e => {
-      if (e.pointerType && e.pointerType !== 'mouse') return;
-      mx = e.clientX; my = e.clientY;
-      dot.style.transform = `translate3d(${mx}px,${my}px,0)`;
-      if (!live) { live = true; rx = mx; ry = my; root.classList.add('cur-on'); requestAnimationFrame(loop); }
-      ring.classList.toggle('big', !!(e.target.closest && e.target.closest('a,button,summary,select,input,textarea,label,[role=tab]')));
-    }, { passive: true });
-    document.addEventListener('mouseleave', () => root.classList.remove('cur-on'));
-    document.addEventListener('mouseenter', () => { if (live) root.classList.add('cur-on'); });
-    addEventListener('pointerdown', () => ring.classList.add('down'));
-    addEventListener('pointerup', () => ring.classList.remove('down'));
-    function loop() {
-      rx += (mx - rx) * .18; ry += (my - ry) * .18;
-      ring.style.transform = `translate3d(${rx.toFixed(1)}px,${ry.toFixed(1)}px,0)`;
-      requestAnimationFrame(loop);
-    }
-  })();
-  $('#yr').textContent = new Date().getFullYear();
+  /* 3 STATEMENT: split into words; words light up as the sentence scrolls past */
+  const statement = $('#statement');
+  let words = [];
+  if (statement && !reduceMotion) {
+    statement.setAttribute('aria-label', statement.textContent.trim());
+    statement.innerHTML = statement.textContent.trim().split(/\s+/).map(w => '<span class="wd" aria-hidden="true">' + w.replace(/&/g, '&amp;').replace(/</g, '&lt;') + '</span>').join(' ');
+    words = $$('.wd', statement);
+  }
 
-  /* 3 MOBILE MENU: button, Escape key, click outside, resize */
+  /* 4 MOBILE MENU */
   const burger = $('#burger'), menu = $('#menu');
   function setMenu(open) {
     menu.classList.toggle('open', open);
@@ -1202,28 +1169,39 @@ h2 .dim{color:#7E8AA0}
   menu.addEventListener('click', e => { if (e.target.closest('a')) setMenu(false); });
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && menu.classList.contains('open')) { setMenu(false); burger.focus(); } });
   document.addEventListener('click', e => { if (!e.target.closest('.nav')) setMenu(false); });
-  addEventListener('resize', () => { if (innerWidth > 1060) setMenu(false); });
+  addEventListener('resize', () => { if (innerWidth > 1080) setMenu(false); });
 
-  /* 4 SCROLL: sticky header style, current section, progress bar, back-to-top, hero drift */
-  const header = $('#header'), bar = $('#progress'), totop = $('#totop');
-  const sections = $$('main section'), links = $$('#menu a');
+  /* 5 SCROLL: header style, current section, progress bar, back-to-top, statement, process line */
+  const header = $('#header'), bar = $('#progress'), totop = $('#totop'), fill = $('#trackFill'), proc = $('#process');
+  const sections = $$('main section[id]'), links = $$('#menu a');
   let ticking = false;
   function onScroll() {
     const y = window.scrollY, max = root.scrollHeight - innerHeight;
-    header.classList.toggle('solid', y > 40);
+    header.classList.toggle('solid', y > 30);
     bar.style.width = (max > 0 ? (y / max) * 100 : 0) + '%';
     totop.hidden = y < 700;
-    if (!reduceMotion && y < innerHeight * 1.5) root.style.setProperty('--sy', y);
     let current = '';
     sections.forEach(s => { if (y + 140 >= s.offsetTop) current = s.id; });
     links.forEach(a => a.getAttribute('href') === '#' + current ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'));
+    if (words.length) {
+      const r = statement.getBoundingClientRect();
+      const t = Math.min(1, Math.max(0, (innerHeight * .85 - r.top) / (r.height + innerHeight * .35)));
+      const lit = Math.round(t * words.length);
+      words.forEach((wd, i) => wd.classList.toggle('lit', i < lit));
+    }
+    if (fill && proc && !reduceMotion) {
+      const r = proc.getBoundingClientRect();
+      const t = Math.min(1, Math.max(0, (innerHeight * .8 - r.top) / (r.height * .7)));
+      fill.style.setProperty('--p', t.toFixed(3));
+    }
     ticking = false;
   }
   addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
+  addEventListener('resize', onScroll);
   onScroll();
   totop.addEventListener('click', () => scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' }));
 
-  /* 5 TABS (AEO / GEO): mouse, touch and keyboard (arrows, Home, End) */
+  /* 6 TABS (AEO / GEO): mouse, touch and keyboard (arrows, Home, End) */
   function makeTabs(list, onSelect) {
     const tabs = $$('[role=tab]', list);
     function select(tab, focus) {
@@ -1252,34 +1230,30 @@ h2 .dim{color:#7E8AA0}
     firstTab = false;
   });
 
-  /* 6 SCROLL REVEALS (IntersectionObserver)
-     JS marks elements with [data-reveal] (hidden). When one scrolls into view it gets .in
-     and CSS animates it. Neighbours get a growing --i so they appear one after another. */
-  const REVEAL = ['main section:not(#home) .sec-head > *', '.flag', '[data-stagger] > *', '.tabs', '.panels', '.note', '.callout', 'form'];
+  /* 7 SCROLL REVEALS: elements slide up out of a soft mask as they enter the screen */
+  const REVEAL = ['main section:not(#home):not(#intro) .sec-head > *', '.craft', '[data-stagger] > *', '.tabs', '.panels', '.note', '.callout', 'form', '.track'];
   if ('IntersectionObserver' in window && !reduceMotion) {
-    const stagger = parseFloat(getComputedStyle(root).getPropertyValue('--stagger')) || 90;
+    const stagger = parseFloat(getComputedStyle(root).getPropertyValue('--stagger')) || 80;
     const targets = Array.from(new Set($$(REVEAL.join(','))));
     const seen = new Map();
     targets.forEach(el => {
       const n = seen.get(el.parentElement) || 0; seen.set(el.parentElement, n + 1);
-      el.style.setProperty('--i', n % 4);                 // up to 4 per row
+      el.style.setProperty('--i', n % 4);
       el.setAttribute('data-reveal', '');
     });
     const show = el => {
       const i = +(el.style.getPropertyValue('--i') || 0);
       el.classList.add('in');
-      // when finished, remove the reveal state so hover effects run at normal speed
-      setTimeout(() => { el.removeAttribute('data-reveal'); el.classList.remove('in'); el.style.removeProperty('--i'); }, 1700 + i * stagger);
+      setTimeout(() => { el.removeAttribute('data-reveal'); el.classList.remove('in'); el.style.removeProperty('--i'); }, 1600 + i * stagger);
     };
-    const io = new IntersectionObserver(entries => entries.forEach(e => {
-      // also reveal anything already above the screen (e.g. page opened with #contact in the link)
-      if (e.isIntersecting || e.boundingClientRect.top < 0) { show(e.target); io.unobserve(e.target); }
+    const revealIO = new IntersectionObserver(entries => entries.forEach(e => {
+      if (e.isIntersecting || e.boundingClientRect.top < 0) { show(e.target); revealIO.unobserve(e.target); }
     }), { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
-    targets.forEach(el => io.observe(el));
-  }   // else: nothing is hidden, so everything simply shows (fallback)
+    targets.forEach(el => revealIO.observe(el));
+  }
 
-  /* 6b CARD SPOTLIGHT: a soft cyan glow follows the mouse over cards */
-  if (!reduceMotion && matchMedia('(hover: hover)').matches) {
+  /* 8 CARD GLOW follows the mouse */
+  if (!reduceMotion && finePointer) {
     document.addEventListener('pointermove', e => {
       const c = e.target.closest && e.target.closest('.card');
       if (!c) return;
@@ -1289,8 +1263,32 @@ h2 .dim{color:#7E8AA0}
     }, { passive: true });
   }
 
-  /* 7 CONTACT FORM – opens the visitor's email app or WhatsApp; nothing is stored */
-  const form = $('#form'), status = $('#formStatus'), sendBtn = $('#send'), msg = $('#msg');
+  /* 9 CURSOR: a dot and an aurora ring follow the mouse; the ring grows over links and buttons */
+  (function cursor() {
+    if (reduceMotion || !finePointer) return;
+    const dot = $('.cur-dot'), ring = $('.cur-ring');
+    if (!dot || !ring) return;
+    let mx = 0, my = 0, rx = 0, ry = 0, live = false;
+    addEventListener('pointermove', e => {
+      if (e.pointerType && e.pointerType !== 'mouse') return;
+      mx = e.clientX; my = e.clientY;
+      dot.style.transform = 'translate3d(' + mx + 'px,' + my + 'px,0)';
+      if (!live) { live = true; rx = mx; ry = my; requestAnimationFrame(loop); }
+      root.classList.add('cur-on');
+      ring.classList.toggle('big', !!(e.target.closest && e.target.closest('a,button,summary,select,input,textarea,label,[role=tab]')));
+    }, { passive: true });
+    document.addEventListener('mouseleave', () => root.classList.remove('cur-on'));
+    addEventListener('pointerdown', () => ring.classList.add('down'));
+    addEventListener('pointerup', () => ring.classList.remove('down'));
+    function loop() {
+      rx += (mx - rx) * .2; ry += (my - ry) * .2;
+      ring.style.transform = 'translate3d(' + rx.toFixed(1) + 'px,' + ry.toFixed(1) + 'px,0)';
+      requestAnimationFrame(loop);
+    }
+  })();
+
+  /* 10 CONTACT FORM – opens the visitor's email app or WhatsApp; nothing is stored */
+  const form = $('#form'), status = $('#formStatus'), msg = $('#msg');
   const rules = {
     name:  v => v.trim().length < 2 ? 'Please enter your name (at least 2 characters).' : '',
     email: v => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim()) ? '' : 'Please enter a valid email, like name@example.com.',
@@ -1316,13 +1314,13 @@ h2 .dim{color:#7E8AA0}
     status.className = 'ok'; status.textContent = '';
     const bad = Object.keys(rules).map(check).filter(r => !r).length;
     if (bad) {
-      say(`Please fix ${bad} ${bad === 1 ? 'field' : 'fields'} and try again.`, 'warn');
+      say('Please fix ' + bad + ' ' + (bad === 1 ? 'field' : 'fields') + ' and try again.', 'warn');
       const first = $('.bad input, .bad select, .bad textarea', form);
       if (first) first.focus();
       return;
     }
     const name = $('#name').value.trim(), topic = $('#topic').value;
-    const body = `Hi Hamad,\n\n${msg.value.trim()}\n\nName: ${name}\nEmail: ${$('#email').value.trim()}\nService: ${topic}`;
+    const body = 'Hi Hamad,\n\n' + msg.value.trim() + '\n\nName: ' + name + '\nEmail: ' + $('#email').value.trim() + '\nService: ' + topic;
     if (((e.submitter && e.submitter.dataset.via) || 'email') === 'wa') {
       const wa = $('.info a[href^="https://wa.me/"]');
       const base = (wa ? wa.getAttribute('href') : 'https://wa.me/').replace(/\/+$/, '');
@@ -1330,9 +1328,9 @@ h2 .dim{color:#7E8AA0}
     } else {
       const mail = $('.info a[href^="mailto:"]');
       const to = mail ? mail.getAttribute('href').slice(7) : '';
-      location.href = `mailto:${to}?subject=${encodeURIComponent('Project enquiry: ' + topic)}&body=${encodeURIComponent(body)}`;
+      location.href = 'mailto:' + to + '?subject=' + encodeURIComponent('Project enquiry: ' + topic) + '&body=' + encodeURIComponent(body);
     }
-    say(`Thank you, ${name}! Your message is ready. Press send in the app that just opened.`, 'good');
+    say('Thank you, ' + name + '! Your message is ready. Press send in the app that just opened.', 'good');
   });
 })();
 
