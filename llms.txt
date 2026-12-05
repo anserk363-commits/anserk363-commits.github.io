@@ -1,9 +1,10 @@
-# Hamad
+# Nexora Studio 37
 
-> Hamad is a freelance website designer, developer and video editor from Pakistan, working with small businesses, start-ups and creators in the UK and worldwide. Services: website design, website development, landing pages, website redesigns, video editing (Reels, YouTube Shorts, TikTok and long-form YouTube), SEO setup and audits, local SEO, and AEO and GEO for AI search. Clients can hire Hamad directly or through Upwork. Every project starts with a free, fixed quote.
+> Nexora Studio 37 is a web design, development and video editing studio founded by Hamad, a freelance website designer, developer and video editor from Pakistan. The studio works with small businesses, start-ups and creators in the UK and worldwide. Services: website design, website development, landing pages, website redesigns, video editing (Reels, YouTube Shorts, TikTok and long-form YouTube), SEO setup and audits, local SEO, and AEO and GEO for AI search. Clients can hire the studio directly or through Upwork. Every project starts with a free, fixed quote.
 
 ## Key pages
-- [Home](https://anserk363-commits.github.io/): portfolio overview
+- [Home](https://anserk363-commits.github.io/): studio overview
+- [About](https://anserk363-commits.github.io/#about): Nexora Studio 37 and its founder, Hamad
 - [Services](https://anserk363-commits.github.io/#services): websites, video editing and SEO
 - [Work](https://anserk363-commits.github.io/#projects): projects and samples
 - [Packages](https://anserk363-commits.github.io/#pricing): Starter Website, Business Website, Video Editing
@@ -16,7 +17,8 @@
 - [Contact](https://anserk363-commits.github.io/#contact): email hk2212310@gmail.com
 
 ## Facts
-- Name: Hamad
+- Studio name: Nexora Studio 37
+- Founder: Hamad
 - Role: Website Designer, Developer and Video Editor
 - Serves: United Kingdom and worldwide, remote
 - Languages: English, Urdu
