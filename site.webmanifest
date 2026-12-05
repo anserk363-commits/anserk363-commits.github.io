@@ -1,10 +1,10 @@
 {
-  "name": "Hamad | Web Designer, Developer & Video Editor",
-  "short_name": "Hamad",
+  "name": "Nexora Studio 37 | Web Design, Development & Video Editing",
+  "short_name": "Nexora 37",
   "start_url": "/",
   "display": "browser",
-  "background_color": "#0A1830",
-  "theme_color": "#0A1830",
+  "background_color": "#05070D",
+  "theme_color": "#05070D",
   "icons": [
     { "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml" },
     { "src": "/apple-touch-icon.png", "sizes": "180x180", "type": "image/png" }
