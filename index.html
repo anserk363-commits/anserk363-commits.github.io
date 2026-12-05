@@ -8,6 +8,7 @@
 <meta name="author" content="Hamad">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
 <meta name="theme-color" content="#05070D">
+<meta name="color-scheme" content="dark">
 <!-- Live at https://anserk363-commits.github.io/ (GitHub Pages). When the Nexora Studio 37 domain is bought and connected, replace that URL everywhere (index, articles, sitemap.xml, robots.txt, llms.txt) -->
 <link rel="canonical" href="https://anserk363-commits.github.io/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -500,8 +501,8 @@ input:focus,select:focus,textarea:focus{outline:0;border-color:var(--accent);box
 /* 14 MOTION – only transform, opacity and stroke are animated.
    Hidden start-states exist only where animation is allowed, so reduced-motion
    visitors just see the content. */
-[data-reveal]{opacity:0;transform:translateY(28px);transition:opacity var(--reveal) var(--ease),transform var(--reveal) var(--ease);transition-delay:calc(var(--i,0) * var(--stagger))}
-[data-reveal].in{opacity:1;transform:none}
+[data-reveal]{opacity:0;transform:translateY(28px);filter:blur(10px);transition:opacity var(--reveal) var(--ease),transform var(--reveal) var(--ease),filter var(--reveal) var(--ease);transition-delay:calc(var(--i,0) * var(--stagger))}
+[data-reveal].in{opacity:1;transform:none;filter:none}
 h2[data-reveal]::after{transform:scaleX(0);transform-origin:left}
 h2[data-reveal].in::after{transform:none;transition:transform .9s var(--ease) .35s}
 @media (prefers-reduced-motion:no-preference){
@@ -559,6 +560,97 @@ h2[data-reveal].in::after{transform:none;transition:transform .9s var(--ease) .3
 .plan.featured{border-color:var(--accent);box-shadow:0 0 0 1px rgba(79,227,240,.35),var(--shadow)}
 .plan .tag{position:absolute;top:1rem;right:1rem}
 
+/* 18 ROUND 2: light beams into the 37, status cards, watermark, services, cursor */
+.stage{width:min(1080px,96vw);aspect-ratio:21/10;margin:.4rem 0 -.4rem}
+.n37{position:absolute;left:50%;top:50%;width:56%;height:auto;aspect-ratio:16/10;translate:-50% -50%}
+.orbits{width:62%}
+.beams{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;-webkit-mask-image:radial-gradient(ellipse 60% 70% at 50% 50%,#000 40%,transparent 95%);mask-image:radial-gradient(ellipse 60% 70% at 50% 50%,#000 40%,transparent 95%)}
+.bl{fill:none;stroke:rgba(79,227,240,.55);stroke-width:1.4;stroke-dasharray:3 9}
+.bl.v{stroke:rgba(139,124,255,.6)}
+.wm{position:absolute;left:50%;top:46%;translate:-50% -50%;font:800 min(62vw,780px)/1 var(--sans);letter-spacing:-.06em;color:transparent;-webkit-text-stroke:1px rgba(79,227,240,.09);pointer-events:none;user-select:none;z-index:0}
+.wm-c{top:50%;left:82%;font-size:min(48vw,560px);-webkit-text-stroke-color:rgba(139,124,255,.1)}
+#contact{position:relative;overflow:hidden}#contact .wrap{position:relative;z-index:1}
+.hcard{position:absolute;z-index:3;width:212px;text-align:left;padding:.85rem 1rem;border-radius:14px;background:rgba(10,14,26,.72);border:1px solid rgba(255,255,255,.1);box-shadow:0 18px 40px rgba(0,0,0,.45);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);font-size:.82rem;line-height:1.4}
+.hc1{left:0;top:6%}.hc2{right:0;top:4%}.hc3{left:4%;bottom:2%}.hc4{right:2%;bottom:8%}
+.hc-t{display:flex;align-items:center;gap:.5rem;font-weight:600;color:#fff;font-size:.9rem}
+.hc-i{display:grid;place-items:center;width:24px;height:24px;color:var(--accent)}.hc-i.v{color:var(--accent-2)}.hc-i svg{width:18px;height:18px}
+.hc-s{color:var(--muted);margin-top:.3rem}
+.hc-bar{display:block;height:4px;margin-top:.7rem;border-radius:4px;background:rgba(255,255,255,.08);overflow:hidden}
+.hc-bar i{display:block;height:100%;width:78%;border-radius:4px;background:linear-gradient(90deg,var(--accent),var(--accent-2))}
+.hc-dots{display:inline-flex;gap:5px;margin-top:.6rem;padding:.35rem .6rem;border-radius:999px;background:rgba(139,124,255,.14)}
+.hc-dots i{width:6px;height:6px;border-radius:50%;background:var(--accent-2)}
+.hc-l{margin-top:.45rem;color:var(--muted)}.hc-l li::before{content:"✓ ";color:var(--accent)}
+/* section heads: big two-tone title on the left, text on the right */
+.sec-head.split{display:grid;grid-template-columns:1.1fr .9fr;gap:1.2rem 3rem;align-items:end}
+.sec-head.split h2{margin:0}.sec-head.split .lead{margin:0}
+h2 .dim{color:#7E8AA0}
+.ba-grid{grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.ba-k{display:flex;justify-content:space-between;font:500 .7rem var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin:0 0 1rem!important}
+.ba-k .on{color:var(--accent)}
+.ba h3{font-size:1.15rem}
+.flag{display:grid;grid-template-columns:1fr 1fr;gap:clamp(1.5rem,4vw,3rem);align-items:center;padding:clamp(1.6rem,4vw,3rem);margin-bottom:1.3rem;border-color:rgba(79,227,240,.28);background:radial-gradient(600px 300px at 85% 80%,rgba(79,227,240,.1),transparent 70%),linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,.01))}
+.flag-k{display:flex;align-items:center;gap:.8rem;margin:0 0 1rem!important}
+.flag-k .badge{background:var(--accent);color:#04121A;border:0}
+.flag h3{font-size:clamp(1.6rem,3vw,2.3rem);margin-bottom:.4rem}
+.flag .tick{margin:1.2rem 0 1.6rem}
+.no{font:500 .78rem var(--mono);color:var(--muted);letter-spacing:.08em}
+.bw{border-radius:14px;border:1px solid rgba(255,255,255,.12);background:#0A0E1A;overflow:hidden;box-shadow:0 30px 60px rgba(0,0,0,.5),0 0 60px rgba(79,227,240,.12)}
+.bw-bar{display:flex;align-items:center;gap:6px;padding:.6rem .8rem;border-bottom:1px solid rgba(255,255,255,.08);background:rgba(255,255,255,.03)}
+.bw-bar i{width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.18)}
+.bw-bar span{margin-left:.6rem;flex:1;padding:.2rem .7rem;border-radius:6px;background:rgba(255,255,255,.05);font:400 .72rem var(--mono);color:var(--muted)}
+.bw-body{padding:1rem;display:grid;gap:.9rem}
+.sk span,.sk b,.sk em{display:block;border-radius:6px;background:rgba(255,255,255,.08)}
+.sk-nav{display:flex;align-items:center;gap:.6rem}.sk-nav b{width:26px;height:26px;border-radius:8px;background:linear-gradient(135deg,var(--accent),var(--accent-2))}.sk-nav span{height:8px;width:42px}.sk-nav b+span{margin-left:auto}
+.sk-hero{display:grid;gap:.5rem;padding:1rem;border-radius:10px;background:radial-gradient(300px 120px at 80% 20%,rgba(139,124,255,.25),transparent 70%),rgba(255,255,255,.03)}
+.sk-hero .l1{height:16px;width:80%;background:rgba(255,255,255,.22)}.sk-hero .l2{height:16px;width:60%;background:rgba(255,255,255,.22)}.sk-hero .l3{height:8px;width:70%}
+.sk-hero em{height:24px;width:96px;border-radius:999px;margin-top:.4rem;background:var(--accent)}
+.sk-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:.6rem}.sk-cards span{height:58px;border-radius:8px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.07)}
+.bw-chips{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1rem}
+.bw-chips span{font:500 .72rem var(--mono);letter-spacing:.06em;color:var(--accent);padding:.3rem .7rem;border-radius:999px;border:1px solid rgba(79,227,240,.3);background:rgba(79,227,240,.06)}
+.vis-note{font-size:.75rem;color:var(--muted);opacity:.7;margin-top:.5rem}
+.svc-grid{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.svc{display:flex;flex-direction:column;height:100%}
+.svc-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:1.1rem}
+.svc .ico{margin:0;width:46px;height:46px;border-radius:12px}
+.svc .ico svg,.flag .ico svg{width:22px;height:22px}
+.svc li:nth-child(even) .ico,.svc-grid li:nth-child(even) .ico{color:var(--accent-2);border-color:rgba(139,124,255,.3);background:rgba(139,124,255,.08)}
+.svc h3{font-size:1.18rem}
+.svc-tag{font:500 .68rem/1.5 var(--mono)!important;letter-spacing:.12em;text-transform:uppercase;color:var(--accent-2)!important;margin-top:auto!important;padding-top:1rem}
+.more{display:inline-flex;gap:.3rem;margin-top:.9rem;color:var(--accent);font-weight:600;font-size:.95rem;text-decoration:none}
+.more span[aria-hidden]{transition:transform .25s var(--ease)}
+.more:hover span[aria-hidden],.card:hover .more span[aria-hidden]{transform:translateX(4px)}
+.card:hover{box-shadow:0 22px 50px rgba(0,0,0,.5),0 0 0 1px rgba(79,227,240,.22),0 0 46px rgba(79,227,240,.08)}
+/* custom cursor: small dot + ring that follows the mouse (mouse and trackpad only) */
+.cur{position:fixed;left:0;top:0;z-index:999;pointer-events:none;border-radius:50%;opacity:0;transition:opacity .3s,width .25s var(--ease),height .25s var(--ease),margin .25s var(--ease),background .25s,border-color .25s}
+.cur-dot{width:6px;height:6px;margin:-3px 0 0 -3px;background:#F4F7FB}
+.cur-ring{width:38px;height:38px;margin:-19px 0 0 -19px;border:1px solid rgba(79,227,240,.55)}
+.cur-on .cur{opacity:1}
+.cur-ring.big{width:62px;height:62px;margin:-31px 0 0 -31px;background:rgba(79,227,240,.07);border-color:var(--accent)}
+.cur-ring.down{width:28px;height:28px;margin:-14px 0 0 -14px}
+@media (prefers-reduced-motion:no-preference){
+  .bl{animation:flow 1.6s linear infinite}
+  .wm{animation:wmDrift 22s ease-in-out infinite alternate}
+  .hcard{animation:rise .9s var(--ease) both,float 7s ease-in-out infinite}
+  .hc1{animation-delay:2s,3s}.hc2{animation-delay:2.2s,3.6s}.hc3{animation-delay:2.4s,4.2s}.hc4{animation-delay:2.6s,3.3s}
+  .hc-bar i{animation:bar 3.2s var(--ease) 2.6s infinite}
+  .hc-dots i{animation:blink 1.2s ease-in-out infinite}.hc-dots i:nth-child(2){animation-delay:.2s}.hc-dots i:nth-child(3){animation-delay:.4s}
+  .beams{animation:fadeIn 1.2s var(--ease) 1.2s both}
+  .sk-hero .l1,.sk-hero .l2,.sk-hero .l3,.sk-hero em,.sk-cards span{animation:build 6s var(--ease) infinite}
+  .sk-hero .l2{animation-delay:.2s}.sk-hero .l3{animation-delay:.4s}.sk-hero em{animation-delay:.6s}
+  .sk-cards span:nth-child(1){animation-delay:.8s}.sk-cards span:nth-child(2){animation-delay:1s}.sk-cards span:nth-child(3){animation-delay:1.2s}
+  .card:hover .ico{transform:translateY(-3px) rotate(-6deg)}
+}
+@keyframes flow{to{stroke-dashoffset:-24}}
+@keyframes wmDrift{from{transform:translate3d(-2%,0,0) rotate(-2deg)}to{transform:translate3d(2%,-2%,0) rotate(1deg)}}
+@keyframes bar{0%{width:12%}70%,100%{width:96%}}
+@keyframes build{0%,6%{opacity:0;transform:translateY(8px)}16%,86%{opacity:1;transform:none}100%{opacity:0}}
+@media (max-width:900px){.sec-head.split,.flag{grid-template-columns:1fr}}
+@media (max-width:820px){
+  .hcard{display:none}
+  .stage{width:min(600px,94vw);aspect-ratio:16/10}
+  .n37{width:100%}.orbits{width:112%}
+}
+
 /* 15 RESPONSIVE */
 @media (max-width:1060px){
   .burger{display:block}
@@ -596,6 +688,7 @@ h2[data-reveal].in::after{transform:none;transition:transform .9s var(--ease) .3
    6. Your domain (site is live at anserk363-commits.github.io; when you buy the Nexora Studio 37 domain, replace it everywhere)
   ===================================================== -->
 <a class="skip" href="#main">Skip to main content</a>
+<div class="cur cur-dot" aria-hidden="true"></div><div class="cur cur-ring" aria-hidden="true"></div>
 
 <header class="site-header" id="header">
   <div class="wrap nav">
@@ -622,10 +715,29 @@ h2[data-reveal].in::after{transform:none;transition:transform .9s var(--ease) .3
 <section id="home" aria-labelledby="hero-title">
   <canvas id="net" aria-hidden="true"></canvas>
   <div class="gridlines" aria-hidden="true"></div>
+  <div class="wm" aria-hidden="true">37</div>
   <div class="wrap hero">
     <p class="eyebrow"><i aria-hidden="true"></i>Web design · Video editing · SEO studio</p>
     <!-- The big animated 37. Pure SVG + CSS; the outline draws itself, then fills with a cyan-violet gradient -->
     <div class="stage" id="stage" aria-hidden="true">
+      <svg class="beams" viewBox="0 0 1000 480" preserveAspectRatio="xMidYMid slice" focusable="false">
+        <defs>
+          <linearGradient id="bmA" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4FE3F0" stop-opacity="0"/><stop offset="1" stop-color="#4FE3F0"/></linearGradient>
+          <radialGradient id="pg"><stop offset="0" stop-color="#fff"/><stop offset=".4" stop-color="#4FE3F0"/><stop offset="1" stop-color="#4FE3F0" stop-opacity="0"/></radialGradient>
+        </defs>
+        <path id="b1" class="bl" d="M60 20 L500 240"/>
+        <path id="b2" class="bl v" d="M940 30 L500 240"/>
+        <path id="b3" class="bl v" d="M80 470 L500 240"/>
+        <path id="b4" class="bl" d="M930 460 L500 240"/>
+        <path id="b5" class="bl" d="M0 250 L500 240"/>
+        <path id="b6" class="bl v" d="M1000 230 L500 240"/>
+        <circle r="9" fill="url(#pg)"><animateMotion dur="3.2s" repeatCount="indefinite" keyPoints="0;1" keyTimes="0;1" calcMode="linear"><mpath href="#b1"/></animateMotion></circle>
+        <circle r="7" fill="url(#pg)"><animateMotion dur="3.8s" begin="1s" repeatCount="indefinite"><mpath href="#b2"/></animateMotion></circle>
+        <circle r="7" fill="url(#pg)"><animateMotion dur="4.2s" begin=".5s" repeatCount="indefinite"><mpath href="#b3"/></animateMotion></circle>
+        <circle r="9" fill="url(#pg)"><animateMotion dur="3.5s" begin="1.8s" repeatCount="indefinite"><mpath href="#b4"/></animateMotion></circle>
+        <circle r="6" fill="url(#pg)"><animateMotion dur="4.6s" begin="2.4s" repeatCount="indefinite"><mpath href="#b5"/></animateMotion></circle>
+        <circle r="6" fill="url(#pg)"><animateMotion dur="4s" begin="1.3s" repeatCount="indefinite"><mpath href="#b6"/></animateMotion></circle>
+      </svg>
       <div class="orbits"><span></span><span></span></div>
       <svg class="n37" viewBox="0 0 640 400" focusable="false">
         <defs>
@@ -644,6 +756,10 @@ h2[data-reveal].in::after{transform:none;transition:transform .9s var(--ease) .3
           <text class="s" x="50%" y="52%" text-anchor="middle" dominant-baseline="central">37</text>
         </g>
       </svg>
+      <div class="hcard hc1"><p class="hc-t"><span class="hc-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></span>Website</p><p class="hc-s">Mobile layout ready</p><span class="hc-bar"><i></i></span></div>
+      <div class="hcard hc2"><p class="hc-t"><span class="hc-i v"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3"/></svg></span>Video edit</p><p class="hc-s">Adding captions and music</p><span class="hc-dots"><i></i><i></i><i></i></span></div>
+      <div class="hcard hc3"><p class="hc-t"><span class="hc-i v"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></span>SEO</p><ul class="hc-l"><li>Titles and headings</li><li>Page speed</li><li>Google Business Profile</li></ul></div>
+      <div class="hcard hc4"><p class="hc-t"><span class="hc-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M19 15l.8 2.2 2.2.8-2.2.8L19 21l-.8-2.2-2.2-.8 2.2-.8z"/></svg></span>AI search</p><p class="hc-s">Answers structured for AEO and GEO</p></div>
     </div>
     <h1 class="h1" id="hero-title"><span class="brandline">Nexora Studio 37</span>Websites and videos that win you <em>more customers.</em></h1>
     <p class="hero-text">Nexora Studio 37 is the studio of Hamad, a freelance web designer, developer and video editor. We design and build fast, modern websites, edit scroll-stopping videos and set up the SEO so the right people find you, for small businesses and creators in the UK and worldwide.</p>
@@ -715,21 +831,55 @@ h2[data-reveal].in::after{transform:none;transition:transform .9s var(--ease) .3
   </div>
 </section>
 
+<!-- ============ BEFORE / AFTER ============ -->
+<section id="problems" aria-labelledby="problems-title">
+  <div class="wrap">
+    <div class="sec-head split"><h2 id="problems-title">Your business deserves <span class="dim">more than a slow website.</span></h2><p class="lead">Most small businesses lose customers to an old website, unseen videos or poor search visibility. Nexora Studio 37 fixes all three, so your online presence works while you focus on your customers.</p></div>
+    <ul class="grid ba-grid" data-stagger>
+<li class="card ba"><p class="ba-k"><span>Before</span><span class="on">After</span></p><h3>Your website looks out of date</h3><p>A modern design that makes visitors trust you within seconds.</p></li>
+<li class="card ba"><p class="ba-k"><span>Before</span><span class="on">After</span></p><h3>Visitors leave on their phones</h3><p>Mobile-first pages that load fast and are easy to use with one thumb.</p></li>
+<li class="card ba"><p class="ba-k"><span>Before</span><span class="on">After</span></p><h3>Nobody finds you on Google</h3><p>SEO foundations and local SEO so the right people find you.</p></li>
+<li class="card ba"><p class="ba-k"><span>Before</span><span class="on">After</span></p><h3>Raw footage sits unused</h3><p>Clean edits with captions, music and strong hooks, ready to post.</p></li>
+<li class="card ba"><p class="ba-k"><span>Before</span><span class="on">After</span></p><h3>Social posts get little attention</h3><p>Reels, Shorts and TikToks built to stop the scroll.</p></li>
+<li class="card ba"><p class="ba-k"><span>Before</span><span class="on">After</span></p><h3>AI search never mentions you</h3><p>Clear, structured content that answer engines and AI tools can understand.</p></li>
+    </ul>
+  </div>
+</section>
+
 <!-- ============ SERVICES ============ -->
 <section id="services" aria-labelledby="services-title">
   <div class="wrap">
-    <div class="sec-head"><h2 id="services-title">Services</h2><p class="lead">Everything you need to look professional online, from one person. Not sure what you need? <a class="link" href="#contact">Send me a message</a> and I will suggest the best first step.</p></div>
-    <ul class="grid" data-stagger>
-<li><article class="card"><div class="ico" aria-hidden="true">💻</div><h3>Website Design</h3><p>Modern, clean designs that match your brand and make visitors trust you within seconds.</p></article></li>
-<li><article class="card"><div class="ico" aria-hidden="true">⚙️</div><h3>Website Development</h3><p>Fast, mobile-friendly websites built with clean code, ready to launch and easy to update.</p></article></li>
-<li><article class="card"><div class="ico" aria-hidden="true">🎯</div><h3>Landing Pages</h3><p>Focused pages built to turn visitors into enquiries, bookings or sales.</p></article></li>
-<li><article class="card"><div class="ico" aria-hidden="true">🔄</div><h3>Website Redesign</h3><p>Give an old or slow website a fresh, modern look without losing what already works.</p></article></li>
-<li><article class="card"><div class="ico" aria-hidden="true">🎬</div><h3>Video Editing</h3><p>Clean, engaging edits with cuts, colour, captions, music and sound that keep people watching.</p></article></li>
-<li><article class="card"><div class="ico" aria-hidden="true">📱</div><h3>Reels, Shorts and TikTok</h3><p>Short vertical videos with captions and strong hooks, made for Instagram, YouTube Shorts and TikTok.</p></article></li>
-<li><article class="card"><div class="ico" aria-hidden="true">▶️</div><h3>YouTube Video Editing</h3><p>Long-form edits with good pacing, b-roll, titles and graphics that hold attention to the end.</p></article></li>
-<li><article class="card"><div class="ico" aria-hidden="true">🔍</div><h3>SEO Setup and Audit</h3><p>Titles, headings, speed and structure set up properly, plus a clear fix list, so Google understands your site.</p></article></li>
-<li><article class="card"><div class="ico" aria-hidden="true">📍</div><h3>Local SEO</h3><p>Help local businesses appear in nearby searches with Google Business Profile and local pages.</p></article></li>
-<li><article class="card"><div class="ico" aria-hidden="true">🤖</div><h3>AEO and GEO</h3><p>Content structured so answer engines and AI search tools can understand and recommend your business.</p></article></li>
+    <div class="sec-head split"><h2 id="services-title">Three skills. <span class="dim">One studio behind your brand.</span></h2><p class="lead">Websites, video and SEO from one place. Not sure what you need? <a class="link" href="#contact">Send a message</a> and we will suggest the best first step.</p></div>
+    <article class="card flag" data-stagger>
+      <div class="flag-txt">
+        <p class="flag-k"><span class="badge">Flagship</span><span class="no">01</span></p>
+        <h3>Website Design and Development</h3>
+        <p>Modern, clean designs that match your brand, built with fast, clean code. Every site is mobile-first, ready for Google and easy for you to update.</p>
+        <ul class="tick"><li>Custom design that makes visitors trust you</li><li>Fast, mobile-friendly pages</li><li>SEO-ready structure from day one</li><li>Contact forms, WhatsApp and maps</li></ul>
+        <a class="btn btn-gold" href="#contact">Plan my website <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="flag-vis" aria-hidden="true">
+        <div class="bw">
+          <div class="bw-bar"><i></i><i></i><i></i><span>yourbusiness.co.uk</span></div>
+          <div class="bw-body">
+            <div class="sk sk-nav"><b></b><span></span><span></span><span></span></div>
+            <div class="sk sk-hero"><span class="l1"></span><span class="l2"></span><span class="l3"></span><em></em></div>
+            <div class="sk sk-cards"><span></span><span></span><span></span></div>
+          </div>
+        </div>
+        <div class="bw-chips"><span>Mobile-first</span><span>Fast loading</span><span>SEO-ready</span></div>
+        <p class="vis-note">Illustration</p>
+      </div>
+    </article>
+    <ul class="grid svc-grid" data-stagger>
+<li><article class="card svc"><div class="svc-top"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2"/></svg></span><span class="no">02</span></div><h3>Landing Pages</h3><p>Focused pages built to turn visitors into enquiries, bookings or sales.</p><p class="svc-tag">Websites · Conversion</p><a class="more" href="#contact">Plan a landing page<span class="sr-only"> (Landing Pages)</span> <span aria-hidden="true">›</span></a></article></li>
+<li><article class="card svc"><div class="svc-top"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.34-5.66"/><path d="M20 4v5h-5"/></svg></span><span class="no">03</span></div><h3>Website Redesign</h3><p>Give an old or slow website a fresh, modern look without losing what already works.</p><p class="svc-tag">Websites · Refresh</p><a class="more" href="#contact">Refresh my website<span class="sr-only"> (Website Redesign)</span> <span aria-hidden="true">›</span></a></article></li>
+<li><article class="card svc"><div class="svc-top"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3"/></svg></span><span class="no">04</span></div><h3>Video Editing</h3><p>Clean, engaging edits with cuts, colour, captions, music and sound that keep people watching.</p><p class="svc-tag">Video · Brands and creators</p><a class="more" href="#contact">Edit my video<span class="sr-only"> (Video Editing)</span> <span aria-hidden="true">›</span></a></article></li>
+<li><article class="card svc"><div class="svc-top"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 9.5l3.5 2.5-3.5 2.5z"/></svg></span><span class="no">05</span></div><h3>Reels, Shorts and TikTok</h3><p>Short vertical videos with captions and strong hooks, made for Instagram, YouTube Shorts and TikTok.</p><p class="svc-tag">Video · Short form</p><a class="more" href="#contact">Make my Reels<span class="sr-only"> (Reels, Shorts and TikTok)</span> <span aria-hidden="true">›</span></a></article></li>
+<li><article class="card svc"><div class="svc-top"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="4"/><path d="M10 9l5 3-5 3z"/></svg></span><span class="no">06</span></div><h3>YouTube Video Editing</h3><p>Long-form edits with good pacing, b-roll, titles and graphics that hold attention to the end.</p><p class="svc-tag">Video · Long form</p><a class="more" href="#contact">Edit my YouTube video<span class="sr-only"> (YouTube Video Editing)</span> <span aria-hidden="true">›</span></a></article></li>
+<li><article class="card svc"><div class="svc-top"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></span><span class="no">07</span></div><h3>SEO Setup and Audit</h3><p>Titles, headings, speed and structure set up properly, plus a clear fix list, so Google understands your site.</p><p class="svc-tag">SEO · Technical and on-page</p><a class="more" href="#contact">Audit my website<span class="sr-only"> (SEO Setup and Audit)</span> <span aria-hidden="true">›</span></a></article></li>
+<li><article class="card svc"><div class="svc-top"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg></span><span class="no">08</span></div><h3>Local SEO</h3><p>Help local businesses appear in nearby searches with Google Business Profile and local pages.</p><p class="svc-tag">SEO · Near me searches</p><a class="more" href="#contact">Grow my local reach<span class="sr-only"> (Local SEO)</span> <span aria-hidden="true">›</span></a></article></li>
+<li><article class="card svc"><div class="svc-top"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M19 15l.8 2.2 2.2.8-2.2.8L19 21l-.8-2.2-2.2-.8 2.2-.8z"/></svg></span><span class="no">09</span></div><h3>AEO and GEO</h3><p>Content structured so answer engines and AI search tools can understand and recommend your business.</p><p class="svc-tag">SEO · AI search</p><a class="more" href="#contact">Get found in AI search<span class="sr-only"> (AEO and GEO)</span> <span aria-hidden="true">›</span></a></article></li>
     </ul>
   </div>
 </section>
@@ -873,6 +1023,7 @@ h2[data-reveal].in::after{transform:none;transition:transform .9s var(--ease) .3
 
 <!-- ============ CONTACT ============ -->
 <section id="contact" aria-labelledby="contact-title">
+  <div class="wm wm-c" aria-hidden="true">37</div>
   <div class="wrap contact">
     <div>
       <div class="sec-head" style="margin-bottom:0"><h2 id="contact-title">Let’s work together</h2><p class="lead">Tell me what you need and I will reply with ideas and a free quote, usually within 24 hours. A short message is plenty to start.</p></div>
@@ -931,7 +1082,7 @@ h2[data-reveal].in::after{transform:none;transition:transform .9s var(--ease) .3
       <li><a href="https://github.com/anserk363-commits" target="_blank" rel="noopener noreferrer" aria-label="GitHub (opens in a new tab)">Gh</a></li>
     </ul>
     <p class="legal">© <span id="yr">2026</span> Nexora Studio 37, founded by Hamad. Website design, development, video editing and SEO for clients in the UK and worldwide.</p>
-    <p class="updated">Last updated: <time datetime="2026-12-02">2 December 2026</time></p>
+    <p class="updated">Last updated: <time datetime="2026-12-05">5 December 2026</time></p>
   </div>
 </footer>
 
@@ -956,7 +1107,7 @@ h2[data-reveal].in::after{transform:none;transition:transform .9s var(--ease) .3
   /* 2 HERO: constellation background and a gentle 3D tilt on the 37 */
   (function hero() {
     const cv = $('#net'), stage = $('#stage'), svg = $('.n37');
-    if (reduceMotion && svg && svg.pauseAnimations) svg.pauseAnimations();
+    if (reduceMotion) $$('svg').forEach(el => el.pauseAnimations && el.pauseAnimations());
     if (!cv || !cv.getContext) return;
     const ctx = cv.getContext('2d');
     let w, h, dpr, pts = [], run = true;
@@ -964,11 +1115,29 @@ h2[data-reveal].in::after{transform:none;transition:transform .9s var(--ease) .3
       dpr = Math.min(window.devicePixelRatio || 1, 2);
       w = cv.clientWidth; h = cv.clientHeight;
       cv.width = w * dpr; cv.height = h * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      const n = Math.round(Math.min(70, w * h / 22000));
+      const n = Math.round(Math.min(w < 700 ? 34 : 70, w * h / 22000));
       pts = Array.from({ length: n }, () => ({ x: Math.random() * w, y: Math.random() * h, vx: (Math.random() - .5) * .25, vy: (Math.random() - .5) * .25, r: Math.random() * 1.6 + .6 }));
     }
-    function draw() {
+    const comets = []; let last = 0;
+    function comet(t) {
+      // a streak starts near an edge and flies towards the 37 in the centre
+      if (t - last > 900 && comets.length < 4) {
+        last = t; const a = Math.random() * 6.283, cx = w / 2, cy = h * .36, R = Math.max(w, h) * .62;
+        comets.push({ x: cx + Math.cos(a) * R, y: cy + Math.sin(a) * R * .7, tx: cx, ty: cy, p: 0, s: .006 + Math.random() * .006, c: Math.random() < .5 ? '79,227,240' : '139,124,255' });
+      }
+      for (let i = comets.length - 1; i >= 0; i--) {
+        const k = comets[i]; k.p += k.s;
+        const e = k.p * k.p, x = k.x + (k.tx - k.x) * e, y = k.y + (k.ty - k.y) * e;
+        const bx = k.x + (k.tx - k.x) * Math.max(0, e - .12), by = k.y + (k.ty - k.y) * Math.max(0, e - .12);
+        const g = ctx.createLinearGradient(bx, by, x, y), fade = k.p > .8 ? (1 - k.p) / .2 : 1;
+        g.addColorStop(0, 'rgba(' + k.c + ',0)'); g.addColorStop(1, 'rgba(' + k.c + ',' + (.85 * fade).toFixed(2) + ')');
+        ctx.strokeStyle = g; ctx.lineWidth = 1.6; ctx.beginPath(); ctx.moveTo(bx, by); ctx.lineTo(x, y); ctx.stroke();
+        if (k.p >= 1) comets.splice(i, 1);
+      }
+    }
+    function draw(t) {
       ctx.clearRect(0, 0, w, h);
+      if (!reduceMotion) comet(t || 0);
       for (let i = 0; i < pts.length; i++) {
         const p = pts[i];
         if (!reduceMotion) { p.x += p.vx; p.y += p.vy; if (p.x < 0 || p.x > w) p.vx *= -1; if (p.y < 0 || p.y > h) p.vy *= -1; }
@@ -984,13 +1153,40 @@ h2[data-reveal].in::after{transform:none;transition:transform .9s var(--ease) .3
     size(); draw();
     addEventListener('resize', () => { size(); if (reduceMotion) draw(); });
     // pause the animation when the hero is off screen (saves battery)
-    if ('IntersectionObserver' in window && !reduceMotion) new IntersectionObserver(e => { const was = run; run = e[0].isIntersecting; if (run && !was) draw(); }).observe(cv);
+    let seen = true;
+    const sync = () => { const was = run; run = seen && !document.hidden; if (run && !was) requestAnimationFrame(draw); };
+    if ('IntersectionObserver' in window && !reduceMotion) new IntersectionObserver(e => { seen = e[0].isIntersecting; sync(); }).observe(cv);
+    document.addEventListener('visibilitychange', sync);   // stop drawing in background tabs (saves battery)
     if (stage && !reduceMotion && matchMedia('(hover: hover)').matches) {
       $('#home').addEventListener('pointermove', e => {
         const x = e.clientX / innerWidth - .5, y = e.clientY / innerHeight - .5;
         svg.style.setProperty('--ry', (x * 14).toFixed(2) + 'deg');
         svg.style.setProperty('--rx', (-y * 10).toFixed(2) + 'deg');
       }, { passive: true });
+    }
+  })();
+
+  /* 2c CURSOR: a dot and a ring follow the mouse; the ring grows over links and buttons */
+  (function cursor() {
+    if (reduceMotion || !matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+    const dot = $('.cur-dot'), ring = $('.cur-ring');
+    if (!dot || !ring) return;
+    let mx = -100, my = -100, rx = -100, ry = -100, live = false;
+    addEventListener('pointermove', e => {
+      if (e.pointerType && e.pointerType !== 'mouse') return;
+      mx = e.clientX; my = e.clientY;
+      dot.style.transform = `translate3d(${mx}px,${my}px,0)`;
+      if (!live) { live = true; rx = mx; ry = my; root.classList.add('cur-on'); requestAnimationFrame(loop); }
+      ring.classList.toggle('big', !!(e.target.closest && e.target.closest('a,button,summary,select,input,textarea,label,[role=tab]')));
+    }, { passive: true });
+    document.addEventListener('mouseleave', () => root.classList.remove('cur-on'));
+    document.addEventListener('mouseenter', () => { if (live) root.classList.add('cur-on'); });
+    addEventListener('pointerdown', () => ring.classList.add('down'));
+    addEventListener('pointerup', () => ring.classList.remove('down'));
+    function loop() {
+      rx += (mx - rx) * .18; ry += (my - ry) * .18;
+      ring.style.transform = `translate3d(${rx.toFixed(1)}px,${ry.toFixed(1)}px,0)`;
+      requestAnimationFrame(loop);
     }
   })();
   $('#yr').textContent = new Date().getFullYear();
@@ -1059,14 +1255,14 @@ h2[data-reveal].in::after{transform:none;transition:transform .9s var(--ease) .3
   /* 6 SCROLL REVEALS (IntersectionObserver)
      JS marks elements with [data-reveal] (hidden). When one scrolls into view it gets .in
      and CSS animates it. Neighbours get a growing --i so they appear one after another. */
-  const REVEAL = ['main section:not(#home) .sec-head > *', '[data-stagger] > *', '.tabs', '.panels', '.note', '.callout', 'form'];
+  const REVEAL = ['main section:not(#home) .sec-head > *', '.flag', '[data-stagger] > *', '.tabs', '.panels', '.note', '.callout', 'form'];
   if ('IntersectionObserver' in window && !reduceMotion) {
     const stagger = parseFloat(getComputedStyle(root).getPropertyValue('--stagger')) || 90;
     const targets = Array.from(new Set($$(REVEAL.join(','))));
     const seen = new Map();
     targets.forEach(el => {
       const n = seen.get(el.parentElement) || 0; seen.set(el.parentElement, n + 1);
-      el.style.setProperty('--i', n % 3);                 // 3 per row: left, middle, right
+      el.style.setProperty('--i', n % 4);                 // up to 4 per row
       el.setAttribute('data-reveal', '');
     });
     const show = el => {
